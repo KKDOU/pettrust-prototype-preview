@@ -169,7 +169,8 @@
         <div id="wx-top-bar" class="shrink-0 px-4 pt-3 pb-2.5 flex items-center justify-between" style="background:#FDF8F3; border-bottom: 0.5px solid rgba(138,86,52,0.10);">
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-xs font-semibold tabular-nums" style="color:#221E1B;">17:40</span>
-            <span id="wx-nav-title" class="text-[15px] font-bold tracking-tight truncate" style="color:#221E1B;">宠信数联</span>
+            <span id="wx-nav-title" class="text-[15px] font-bold tracking-tight truncate" style="color:#221E1B;">社区</span>
+            <button id="wx-nav-v" onclick="openSheet('bind-upgrade')" class="shrink-0 inline-flex items-center cursor-pointer" title="查看认证等级"></button>
           </div>
           <!-- 微信胶囊 -->
           <div class="flex items-center rounded-full px-2.5 py-1 gap-2" style="background:rgba(255,255,255,0.88); border:0.5px solid rgba(138,86,52,0.14);">
@@ -1633,7 +1634,8 @@
       const primary = getStreet(state.primaryStreetId);
       const tm = tierMeta(state.tier);
       const pendingReminders = state.reminders.filter((r) => !r.done);
-      const doneRemindersCount = state.reminders.filter((r) => r.done).length;
+      const doneReminders = state.reminders.filter((r) => r.done);
+      const todayDueCount = pendingReminders.filter((r) => r.date === "2026-12-10" || (r.dueText && r.dueText.includes("今天"))).length;
       const topReminder = pendingReminders[0] || null;
       const extraReminders = pendingReminders.slice(1);
       const showCalmHero = state.homeEmptyMode || !topReminder;
@@ -1696,102 +1698,131 @@
 
       return `
         <div class="space-y-4">
-          <!-- 1. PawCare 极简顶栏：矢量爱宠胶囊 + 订阅铃铛 + 纯净 V 徽标（无街道标识与「今天」大标题） -->
-          <div class="flex items-center justify-between gap-2 pt-0.5">
-            <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-              ${
-                !state.homeEmptyMode && state.pets.length > 0
-                  ? state.pets
-                      .map(
-                        (p, i) => `<button onclick="switchTab('me')" class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full text-xs font-bold cursor-pointer transition" style="background:${i === 0 ? "#FDECE2" : "#E8F4FE"}; color:#221E1B; border:1px solid ${i === 0 ? "rgba(234,122,61,0.18)" : "rgba(59,147,232,0.18)"};"><span class="w-5 h-5 rounded-full overflow-hidden bg-white shrink-0">${walkPetAvatarSvg(p.species, "#FFFFFF")}</span><span>${p.name}</span></button>`
-                      )
-                      .join("")
-                  : `<span class="text-xs font-semibold px-3 py-1 rounded-full bg-white" style="border:1px solid rgba(234,122,61,0.12); color:#8A817A;">提醒与通知</span>`
-              }
+          <!-- 主角模块 1：提醒总览大主卡（暖杏渐变 + 数据概览 + 首要提醒 / 空态） -->
+          <div class="rounded-[26px] p-4 space-y-3.5" style="background:linear-gradient(145deg,#FAE6D8 0%,#FDF2EA 62%,#FFFFFF 100%); border:1px solid rgba(234,122,61,0.18); box-shadow:0 10px 26px rgba(138,86,52,0.08);">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[18px] font-extrabold tracking-tight" style="color:#221E1B;">当前提醒</div>
+                <div class="text-[11px] font-medium mt-0.5 tabular-nums" style="color:#7A726B;">12月10日 · 周四</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openSheet('remind-calendar')" class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full bg-white cursor-pointer" style="border:1px solid rgba(234,122,61,0.16); color:#221E1B;">${uiIcon("calendar", "w-3.5 h-3.5")} 日历</button>
+                <button onclick="openSheet('remind-add')" class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full pt-btn-primary cursor-pointer">${uiIcon("plus", "w-3.5 h-3.5")} 新增</button>
+              </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button onclick="toggleSubscribe()" title="微信订阅提醒开关" class="relative w-8 h-8 rounded-full bg-white flex items-center justify-center cursor-pointer" style="border:1px solid rgba(234,122,61,0.12); box-shadow:0 4px 12px rgba(138,86,52,0.06); color:${state.subscribeOn ? "#EA7A3D" : "#8A817A"};">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="currentColor" fill-opacity="0.14"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                </svg>
-                ${state.subscribeOn ? '<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full" style="background:#EA7A3D;"></span>' : ""}
-              </button>
-              <button onclick="openSheet('bind-upgrade')" title="${tm.label}" class="w-8 h-8 rounded-full bg-white flex items-center justify-center cursor-pointer" style="border:1px solid rgba(234,122,61,0.12); box-shadow:0 4px 12px rgba(138,86,52,0.06);">
-                ${vBadgeHtml(state.tier, "md")}
-              </button>
-            </div>
-          </div>
 
-          <!-- 模块 1：当前提醒（专注今日待办 + 日历 + 新增） -->
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between px-1">
-              <div class="flex items-center gap-2">
-                <h2 class="text-[15px] font-extrabold tracking-tight" style="color:#221E1B;">当前提醒</h2>
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:#FDECE2; color:#EA7A3D;">${state.homeEmptyMode ? "待建档" : `待办 ${pendingReminders.length} · 已完成 ${doneRemindersCount}`}</span>
+            <!-- 提醒三格仪表盘 -->
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-2xl py-2.5 px-2 bg-white/92" style="border:1px solid rgba(234,122,61,0.10);">
+                <div class="text-[18px] font-extrabold tabular-nums leading-none" style="color:${!state.homeEmptyMode && todayDueCount > 0 ? "#E2555A" : "#221E1B"};">${state.homeEmptyMode ? 0 : todayDueCount}</div>
+                <div class="text-[10.5px] font-semibold mt-1" style="color:#8A817A;">今日到期</div>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button onclick="openSheet('remind-calendar')" class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-white cursor-pointer" style="border:1px solid rgba(234,122,61,0.14); color:#221E1B;">${uiIcon("calendar", "w-3.5 h-3.5")} 日历</button>
-                <button onclick="openSheet('remind-add')" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer" style="background:#EA7A3D; color:#FFFFFF;">${uiIcon("plus", "w-3.5 h-3.5")} 新增</button>
+              <div class="rounded-2xl py-2.5 px-2 bg-white/92" style="border:1px solid rgba(234,122,61,0.10);">
+                <div class="text-[18px] font-extrabold tabular-nums leading-none" style="color:#EA7A3D;">${state.homeEmptyMode ? 0 : pendingReminders.length}</div>
+                <div class="text-[10.5px] font-semibold mt-1" style="color:#8A817A;">全部待办</div>
+              </div>
+              <div class="rounded-2xl py-2.5 px-2 bg-white/92" style="border:1px solid rgba(234,122,61,0.10);">
+                <div class="text-[18px] font-extrabold tabular-nums leading-none" style="color:#38A85B;">${state.homeEmptyMode ? 0 : doneReminders.length}</div>
+                <div class="text-[10.5px] font-semibold mt-1" style="color:#8A817A;">已完成</div>
               </div>
             </div>
+
+            <!-- 首要提醒高亮卡片 / 空态引导 -->
             ${
               showCalmHero
-                ? `<div class="pt-card p-4 space-y-3">
-                    <div class="flex items-center justify-between text-xs" style="color:#8A817A;">
-                      <span class="font-semibold" style="color:#38A85B;">今日安心日签</span>
-                      <span class="tabular-nums">12月10日 · 周四</span>
-                    </div>
+                ? `<div class="rounded-[20px] p-4 bg-white space-y-3" style="border:1px solid rgba(234,122,61,0.12);">
                     <div class="flex items-center gap-3">
                       <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style="background:#FDECE2; color:#EA7A3D;">${uiIcon("calendar", "w-5 h-5")}</div>
                       <div class="min-w-0">
-                        <div class="text-[15px] font-bold tracking-tight leading-snug" style="color:#221E1B;">${state.homeEmptyMode ? "还没有设置养宠提醒" : "当前提醒已全部完成"}</div>
-                        <div class="text-xs mt-0.5 leading-relaxed" style="color:#8A817A;">${state.homeEmptyMode ? "10 秒添加宠物，开启疫苗、驱虫与洗护日程提醒。" : "暂无到期提醒，可随时查看日历或新增提醒。"}</div>
+                        <div class="text-[15px] font-bold leading-snug" style="color:#221E1B;">${state.homeEmptyMode ? "还没有设置养宠提醒" : "太棒了！当前提醒已全部完成"}</div>
+                        <div class="text-xs mt-0.5 leading-relaxed" style="color:#8A817A;">${state.homeEmptyMode ? "10 秒添加宠物，开启疫苗、驱虫与日常洗护提醒。" : "暂无到期事项，可随时在日历中规划后续提醒。"}</div>
                       </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                    <div class="flex flex-wrap items-center gap-2">
                       ${
                         state.homeEmptyMode
-                          ? `<button onclick="openSheet('pet-add')" class="px-4 py-2 rounded-full text-xs font-semibold pt-btn-primary cursor-pointer">+ 10 秒添加宠物</button>
-                             <button onclick="switchTab('eco')" class="px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background:#F5EFEA;color:#221E1B;">去社区扫码入群</button>`
-                          : `<button onclick="openSheet('remind-calendar')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background:#F5EFEA;color:#221E1B;">${uiIcon("calendar", "w-3.5 h-3.5")} 查看提醒日历</button>
-                             <button onclick="openSheet('remind-add')" class="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-semibold pt-btn-primary cursor-pointer">${uiIcon("plus", "w-3.5 h-3.5")} 新增提醒</button>`
+                          ? `<button onclick="openSheet('pet-add')" class="flex-1 py-2.5 rounded-full text-xs font-bold pt-btn-primary cursor-pointer">+ 10 秒添加宠物并开启提醒</button>`
+                          : `<button onclick="openSheet('remind-add')" class="flex-1 py-2.5 rounded-full text-xs font-bold pt-btn-primary cursor-pointer">+ 新增一条提醒</button>`
                       }
                     </div>
                   </div>`
-                : `<div class="pt-card p-4 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full" style="background:#FDECE2; color:#EA7A3D;">${topReminder.petName} · ${topReminder.dueText}</span>
-                      <span class="text-[11px] tabular-nums" style="color:#8A817A;">${topReminder.date}</span>
-                    </div>
-                    <div class="flex items-center justify-between gap-3">
-                      <div class="flex items-center gap-2.5 min-w-0">
-                        <button onclick="toggleReminder('${topReminder.id}')" aria-label="标记完成" class="w-5 h-5 rounded-full border-2 shrink-0 cursor-pointer transition" style="border-color:#EA7A3D;"></button>
-                        <div class="min-w-0">
-                          <div class="text-[15.5px] font-bold tracking-tight leading-snug truncate" style="color:#221E1B;">${topReminder.title}</div>
-                          <div class="text-xs mt-0.5" style="color:#8A817A;">完成后自动同步至宠物健康档案</div>
+                : (() => {
+                    const tagMeta = reminderTagMeta(topReminder.tag);
+                    return `<div class="rounded-[20px] p-3.5 bg-white space-y-3" style="border:1.5px solid rgba(234,122,61,0.22); box-shadow:0 6px 16px rgba(234,122,61,0.08);">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                          <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full" style="background:${tagMeta.bg}; color:${tagMeta.color};">${tagMeta.label}</span>
+                          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:#FDECE2; color:#EA7A3D;">${topReminder.petName} · ${topReminder.dueText}</span>
                         </div>
+                        <span class="text-[11px] tabular-nums shrink-0" style="color:#8A817A;">${topReminder.date}</span>
                       </div>
-                      <button onclick="toggleReminder('${topReminder.id}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold pt-btn-primary cursor-pointer">完成</button>
-                    </div>
+                      <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                          <button onclick="toggleReminder('${topReminder.id}')" aria-label="标记完成" class="w-6 h-6 rounded-full border-2 shrink-0 cursor-pointer transition" style="border-color:#EA7A3D;"></button>
+                          <div class="min-w-0">
+                            <div class="text-[16px] font-extrabold tracking-tight leading-snug truncate" style="color:#221E1B;">${topReminder.title}</div>
+                            <div class="text-[11px] mt-0.5" style="color:#8A817A;">打卡后自动同步至宠物档案</div>
+                          </div>
+                        </div>
+                        <button onclick="toggleReminder('${topReminder.id}')" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold pt-btn-primary cursor-pointer">完成打卡</button>
+                      </div>
+                    </div>`;
+                  })()
+            }
+          </div>
+
+          <!-- 主角模块 2：近期全部待办提醒清单（直接展开，方便一键操作） -->
+          ${
+            !state.homeEmptyMode && (extraReminders.length > 0 || doneReminders.length > 0)
+              ? `<div class="space-y-2">
+                  <div class="flex items-center justify-between px-1">
+                    <h2 class="text-[14px] font-bold tracking-tight" style="color:#221E1B;">近期提醒清单</h2>
+                    <button onclick="openSheet('remind-calendar')" class="text-xs font-semibold cursor-pointer" style="color:#EA7A3D;">月视图日历 ›</button>
+                  </div>
+                  <div class="pt-card px-3.5 py-1">
                     ${
                       extraReminders.length > 0
-                        ? `<div class="pt-2.5 pt-dashed-top">
+                        ? extraReminders
+                            .map((r, idx) => {
+                              const tm2 = reminderTagMeta(r.tag);
+                              return `
+                            <div class="py-3 flex items-center justify-between gap-2.5 ${idx > 0 ? "pt-dashed-top" : ""}">
+                              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                                <button onclick="toggleReminder('${r.id}')" aria-label="标记完成" class="w-5 h-5 rounded-full border-2 shrink-0 cursor-pointer" style="border-color:#D6CBC1;"></button>
+                                <div class="min-w-0 flex-1">
+                                  <div class="text-[13.5px] font-bold truncate" style="color:#221E1B;">${r.title}</div>
+                                  <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="background:${tm2.bg}; color:${tm2.color};">${tm2.label}</span>
+                                    <span class="text-[11px] font-medium" style="color:#7A726B;">${r.petName}</span>
+                                    <span class="text-[11px] tabular-nums" style="color:#8A817A;">· ${r.dueText} (${r.date.slice(5)})</span>
+                                  </div>
+                                </div>
+                              </div>
+                              <button onclick="toggleReminder('${r.id}')" class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full cursor-pointer" style="background:#E7F7EC; color:#38A85B;">完成</button>
+                            </div>`;
+                            })
+                            .join("")
+                        : `<div class="py-3 text-xs text-center" style="color:#8A817A;">没有更多后续待办提醒</div>`
+                    }
+                    ${
+                      doneReminders.length > 0
+                        ? `<div class="py-2.5 pt-dashed-top">
                             <button onclick="state.remindersExpanded=!state.remindersExpanded;renderAll();" class="w-full flex items-center justify-between text-xs font-semibold cursor-pointer" style="color:#8A817A;">
-                              <span>后续还有 ${extraReminders.length} 项待办提醒</span>
-                              <span>${state.remindersExpanded ? "收起 ▴" : "展开 ▾"}</span>
+                              <span>已完成提醒 (${doneReminders.length})</span>
+                              <span>${state.remindersExpanded ? "收起 ▴" : "查看 ▾"}</span>
                             </button>
                             ${
                               state.remindersExpanded
-                                ? `<div class="mt-2 space-y-2">
-                                    ${extraReminders
+                                ? `<div class="mt-2 space-y-1.5">
+                                    ${doneReminders
                                       .map(
                                         (r) => `
-                                      <div class="flex items-center justify-between gap-2 py-2 px-3 rounded-2xl" style="background:#FDF8F3;">
+                                      <div class="flex items-center justify-between gap-2 py-2 px-2.5 rounded-xl" style="background:#FDF8F3;">
                                         <div class="min-w-0 flex-1">
-                                          <div class="text-xs font-bold truncate" style="color:#221E1B;">${r.petName} · ${r.title}</div>
-                                          <div class="text-[11px]" style="color:#8A817A;">${r.dueText} · ${r.date}</div>
+                                          <div class="text-xs font-semibold line-through truncate" style="color:#8A817A;">${r.petName} · ${r.title}</div>
+                                          <div class="text-[10.5px]" style="color:#B0A79F;">已完成 · ${r.date}</div>
                                         </div>
-                                        <button onclick="toggleReminder('${r.id}')" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer" style="background:#E7F7EC;color:#38A85B;">完成</button>
+                                        <button onclick="toggleReminder('${r.id}')" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer bg-white" style="color:#8A817A;">撤销</button>
                                       </div>`
                                       )
                                       .join("")}
@@ -1801,11 +1832,12 @@
                           </div>`
                         : ""
                     }
-                  </div>`
-            }
-          </div>
+                  </div>
+                </div>`
+              : ""
+          }
 
-          <!-- 模块 2：最新通知 -->
+          <!-- 次级模块 3：最新通知（紧凑保留在提醒页下方） -->
           <div>
             <div class="flex items-center justify-between mb-2 px-1">
               <h2 class="text-[14px] font-bold tracking-tight" style="color:#1C1C1E;">${state.homeEmptyMode ? "精选动态" : "最新通知"}</h2>
@@ -2092,10 +2124,7 @@
                 <span class="truncate">${currentStreet.id === state.primaryStreetId ? "★ " : ""}${currentStreet.name}${currentStreet.id === state.primaryStreetId && state.boundCommunityName ? " · " + state.boundCommunityName : ""}</span>
                 <span style="color:#8A817A;">${state.ecoStreetMenuOpen ? "▴" : "▾"}</span>
               </button>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="state.ecoStreetMenuOpen=false;openSheet('street-select');" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-white cursor-pointer" style="box-shadow:0 4px 12px rgba(0,0,0,0.04); color:#8A817A;">管理</button>
-                <button onclick="openSheet('bind-upgrade')" class="w-8 h-8 rounded-full bg-white flex items-center justify-center cursor-pointer" style="box-shadow:0 4px 12px rgba(0,0,0,0.04);">${vBadgeHtml(state.tier, "md")}</button>
-              </div>
+              <button onclick="state.ecoStreetMenuOpen=false;openSheet('street-select');" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white cursor-pointer" style="box-shadow:0 4px 12px rgba(0,0,0,0.04); color:#8A817A;">管理街道</button>
             </div>
             ${
               state.ecoStreetMenuOpen
@@ -5142,6 +5171,8 @@
       if (!["eco", "home", "me"].includes(state.activeTab)) state.activeTab = "eco";
       const navTitles = { eco: "社区", home: "提醒", me: "档案" };
       document.getElementById("wx-nav-title").textContent = navTitles[state.activeTab];
+      const navVEl = document.getElementById("wx-nav-v");
+      if (navVEl) navVEl.innerHTML = vBadgeHtml(state.homeEmptyMode ? 0 : state.tier, "sm");
 
       let html = "";
       if (state.activeTab === "home") html = renderHome();
