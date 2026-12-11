@@ -103,27 +103,33 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
-  <!-- 顶部原型控制台（主界面外，适配宿主主题） -->
-  <header class="sticky top-0 z-30 border-b border-[var(--card-border)] bg-[var(--card)]/95 backdrop-blur px-4 py-3">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:#FFF1E8;color:#FC742C;">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="7.5" r="2.2"/>
-            <circle cx="4.8" cy="12" r="2"/><circle cx="19.2" cy="12" r="2"/>
-            <path d="M12 10.5c-3.2 0-5.5 2.4-5.5 5 0 1.9 1.5 3.3 3.4 3.3 1 0 1.6-.4 2.1-.4s1.1.4 2.1.4c1.9 0 3.4-1.4 3.4-3.3 0-2.6-2.3-5-5.5-5z"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-sm font-bold tracking-tight">宠信数联 PetTrust · 生态圈改版交互原型</h1>
-            <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)]">5-Tab · 极简首页</span>
+  <!-- 顶部原型控制台（手机端默认折叠，点击「控制面板」展开/收起；桌面端常驻展开） -->
+  <header class="sticky top-0 z-30 border-b border-[var(--card-border)] bg-[var(--card)]/95 backdrop-blur px-3 sm:px-4 py-2.5 lg:py-3">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 lg:gap-3">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 lg:w-9 lg:h-9 rounded-xl flex items-center justify-center shrink-0" style="background:#FDECE2;color:#EA7A3D;">
+            <svg class="w-4 h-4 lg:w-5 lg:h-5" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="7.5" r="2.2"/>
+              <circle cx="4.8" cy="12" r="2"/><circle cx="19.2" cy="12" r="2"/>
+              <path d="M12 10.5c-3.2 0-5.5 2.4-5.5 5 0 1.9 1.5 3.3 3.4 3.3 1 0 1.6-.4 2.1-.4s1.1.4 2.1.4c1.9 0 3.4-1.4 3.4-3.3 0-2.6-2.3-5-5.5-5z"/>
+            </svg>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">可实时切换三级认证权限、点击各个 Tab 与子流程体验交互逻辑</p>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-xs sm:text-sm font-bold tracking-tight truncate">宠信数联 PetTrust · 生态圈改版交互原型</h1>
+              <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)]">5-Tab · 极简首页</span>
+            </div>
+            <p class="hidden lg:block text-xs text-[var(--muted-foreground)] truncate">可实时切换三级认证权限、点击各个 Tab 与子流程体验交互逻辑</p>
+          </div>
         </div>
+        <!-- 手机端折叠/展开控制面板按钮 -->
+        <button type="button" id="mobile-ctrl-toggle" onclick="toggleMobileHeaderPanel()" class="lg:hidden shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer" style="background:#FDECE2; color:#EA7A3D;">
+          <span id="mobile-ctrl-label">控制面板 ▾</span>
+        </button>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div id="header-ctrl-panel" class="hidden lg:flex flex-wrap items-center gap-2 pt-1 lg:pt-0 border-t lg:border-t-0 border-[var(--card-border)]">
         <!-- 全局数据态切换器（对比正常态与全站新用户空态） -->
         <div class="flex items-center bg-[var(--background)] border border-[var(--card-border)] rounded-lg p-1 gap-1" role="group" aria-label="全局数据态切换">
           <span class="text-xs text-[var(--muted-foreground)] px-2 hidden sm:inline">数据态:</span>
@@ -141,15 +147,15 @@
 
         <!-- 快捷子流程跳转 -->
         <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="openSheet('pet-add')" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">极简建档</button>
-          <button onclick="openSheet('street-select')" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">上海街道选择 (1主+3关注)</button>
-          <button onclick="openSheet('bind-upgrade')" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">两步认证升级</button>
-          <button onclick="jumpScenario('walk-travel')" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">旅行打卡</button>
-          <button onclick="openSheet('hospitals')" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">附近宠物医院</button>
-          <button onclick="openSheet('chip-service')" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">芯片登记与查询</button>
-          <button onclick="openSheet('show-card')" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">一键亮证</button>
-          <button onclick="openSheet('lost-center')" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">走失发布与开关</button>
-          <button onclick="openProductDetail('prod-deworm')" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">商城商品详情</button>
+          <button onclick="openSheet('pet-add');collapseMobileHeaderPanel();" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">极简建档</button>
+          <button onclick="openSheet('street-select');collapseMobileHeaderPanel();" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">上海街道选择 (1主+3关注)</button>
+          <button onclick="openSheet('bind-upgrade');collapseMobileHeaderPanel();" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">两步认证升级</button>
+          <button onclick="jumpScenario('walk-travel');collapseMobileHeaderPanel();" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">旅行打卡</button>
+          <button onclick="openSheet('hospitals');collapseMobileHeaderPanel();" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">附近宠物医院</button>
+          <button onclick="openSheet('chip-service');collapseMobileHeaderPanel();" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">芯片登记与查询</button>
+          <button onclick="openSheet('show-card');collapseMobileHeaderPanel();" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">一键亮证</button>
+          <button onclick="openSheet('lost-center');collapseMobileHeaderPanel();" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">走失发布与开关</button>
+          <button onclick="openProductDetail('prod-deworm');collapseMobileHeaderPanel();" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer">商城商品详情</button>
         </div>
       </div>
     </div>
@@ -1132,6 +1138,25 @@
       closeSheet();
       renderAll();
       showToast("账号已注销，个人资料与本地状态已清空");
+    }
+
+    function toggleMobileHeaderPanel() {
+      const panel = document.getElementById("header-ctrl-panel");
+      const label = document.getElementById("mobile-ctrl-label");
+      if (!panel) return;
+      const isHidden = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !isHidden);
+      panel.classList.toggle("flex", isHidden);
+      if (label) label.textContent = isHidden ? "收起 ▴" : "控制面板 ▾";
+    }
+
+    function collapseMobileHeaderPanel() {
+      const panel = document.getElementById("header-ctrl-panel");
+      const label = document.getElementById("mobile-ctrl-label");
+      if (!panel) return;
+      panel.classList.add("hidden");
+      panel.classList.remove("flex");
+      if (label) label.textContent = "控制面板 ▾";
     }
 
     function setHomeEmptyMode(isEmpty) {
