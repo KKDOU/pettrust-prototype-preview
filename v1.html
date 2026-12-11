@@ -453,53 +453,37 @@
       ],
       notifications: [
         {
-          id: "not-urgent-1",
-          kind: "system",
-          urgent: true,
-          streetId: "st-jingan",
-          streetName: "静安寺街道",
-          tag: "紧急寻宠",
-          title: "🚨 紧急寻宠广播：萨摩耶「团子」在巨鹿路富民路口走失",
-          summary: "已置顶本街道寻宠广播，并向已订阅的宠友发送微信服务通知，发现请点击查看详情或转发扩散。",
-          time: "35 分钟前",
-          unread: true,
-          lostAlertId: "la-seed-1",
-        },
-        {
-          id: "not-1",
-          kind: "policy",
-          streetId: "st-jingan",
-          streetName: "静安寺街道",
-          tag: "街道政策",
-          title: "2026 静安区文明养犬狂犬免疫补贴申领指南",
-          summary: "本街道持证养犬居民可于指定合作宠物医院享受免疫补贴与芯片登记便利服务。",
+          id: "not-rem-1",
+          kind: "remind",
+          source: "健康提醒",
+          tag: "驱虫到期",
+          title: "「豆包」本月体外驱虫今日到期，请按时完成打卡",
+          summary: "点击查看提醒日历或直接在上方完成打卡，打卡后自动记入健康档案。",
           time: "10 分钟前",
           unread: true,
-          contentId: "cnt-policy-1",
+          action: "remind-calendar",
         },
         {
-          id: "not-2",
-          kind: "activity",
-          streetId: "st-jingan",
-          streetName: "静安寺街道",
-          tag: "活动提醒",
-          title: "周六静安公园北门「春季宠友义诊与文明养犬沙龙」开放报名",
-          summary: "限 40 组家庭，现场提供免费口腔检查、芯片扫码体验与科学喂养手册。",
+          id: "not-rem-2",
+          kind: "vaccine",
+          source: "免疫预警",
+          tag: "3天后到期",
+          title: "「豆包」狂犬疫苗年度加强将在 3 天后到期",
+          summary: "请提前安排接种计划，完成后可同步更新电子亮证免疫有效期。",
           time: "2 小时前",
           unread: true,
-          contentId: "cnt-act-1",
+          action: "remind-calendar",
         },
         {
-          id: "not-3",
-          kind: "social",
-          streetId: "st-jingan",
-          streetName: "静安寺街道",
-          tag: "互动消息",
-          title: "邻里「糯米妈妈」给你的遛狗路线点赞了",
-          summary: "“静安公园南草坪一圈正好 1.8km，晚上灯光很亮！”",
-          time: "昨天 20:15",
+          id: "not-rem-3",
+          kind: "system",
+          source: "系统通知",
+          tag: "订阅已开启",
+          title: "微信到期提醒服务通知已开启（提前 24 小时推送）",
+          summary: "可在「档案 → 微信订阅通知」中随时开启或暂停推送。",
+          time: "昨天 18:30",
           unread: false,
-          postId: "post-1",
+          action: "toast",
         },
       ],
       contents: [
@@ -1640,61 +1624,10 @@
       const extraReminders = pendingReminders.slice(1);
       const showCalmHero = state.homeEmptyMode || !topReminder;
 
-      // 多条寻宠广播时，首页动态流聚合成 1 条高优先级摘要行，避免刷屏挤占政策与互动通知
-      const streetActiveLost = state.streetLostAlerts.filter((a) => a.active && a.streetId === state.primaryStreetId);
-      const lostSummaryRow =
-        streetActiveLost.length > 1
-          ? {
-              id: "not-lost-agg",
-              kind: "system",
-              urgent: true,
-              streetName: primary.name,
-              tag: `紧急寻宠 (${streetActiveLost.length})`,
-              title: `🚨 本街道有 ${streetActiveLost.length} 条紧急寻宠（最新：${streetActiveLost[0].petName}）`,
-              time: streetActiveLost[0].reportedAt,
-              unread: true,
-              lostListOpen: true,
-            }
-          : streetActiveLost.length === 1
-          ? {
-              id: "not-lost-one",
-              kind: "system",
-              urgent: true,
-              streetName: primary.name,
-              tag: "紧急寻宠",
-              title: `🚨 紧急寻宠广播：${streetActiveLost[0].breed}「${streetActiveLost[0].petName}」走失`,
-              time: streetActiveLost[0].reportedAt,
-              unread: true,
-              lostAlertId: streetActiveLost[0].id,
-            }
-          : null;
-
-      const regularNotices = state.notifications.filter((n) => !n.urgent);
+      // 提醒板块仅展示宠物健康/日程/系统类通知，不包含社区/街道通知
       const feedItems = state.homeEmptyMode
-        ? [
-            ...(lostSummaryRow ? [lostSummaryRow] : []),
-            {
-              id: "fallback-1",
-              kind: "activity",
-              streetName: primary.name,
-              tag: "热门活动",
-              title: "周六静安公园北门「春季宠友义诊与沙龙」开放报名",
-              time: "本周六",
-              unread: false,
-              contentId: "cnt-act-1",
-            },
-            {
-              id: "fallback-2",
-              kind: "policy",
-              streetName: primary.name,
-              tag: "政策通知",
-              title: "2026 静安区文明养犬狂犬免疫补贴申领指南",
-              time: "最新",
-              unread: false,
-              contentId: "cnt-policy-1",
-            },
-          ].slice(0, 3)
-        : [...(lostSummaryRow ? [lostSummaryRow] : []), ...regularNotices].slice(0, 3);
+        ? []
+        : state.notifications.filter((n) => n.kind === "remind" || n.kind === "vaccine" || (n.kind === "system" && !n.streetId && !n.lostAlertId)).slice(0, 3);
 
       return `
         <div class="space-y-4">
@@ -1837,30 +1770,37 @@
               : ""
           }
 
-          <!-- 次级模块 3：最新通知（紧凑保留在提醒页下方） -->
+          <!-- 次级模块 3：最新通知（仅宠物提醒与系统通知，不含社区通知） -->
           <div>
             <div class="flex items-center justify-between mb-2 px-1">
-              <h2 class="text-[14px] font-bold tracking-tight" style="color:#1C1C1E;">${state.homeEmptyMode ? "精选动态" : "最新通知"}</h2>
-              <button onclick="openSheet('all-notices')" class="text-xs font-medium cursor-pointer" style="color:#FC742C;">全部 ›</button>
+              <h2 class="text-[14px] font-bold tracking-tight" style="color:#221E1B;">最新通知</h2>
+              ${feedItems.length > 0 ? `<button onclick="openSheet('all-notices')" class="text-xs font-semibold cursor-pointer" style="color:#EA7A3D;">全部 ›</button>` : ""}
             </div>
-            <div class="pt-card px-4 py-0.5">
-              ${feedItems
-                .map(
-                  (n, idx) => `
-                <div onclick="${n.lostListOpen ? `openSheet('lost-list')` : n.lostAlertId ? `openSheet('lost-detail',{id:'${n.lostAlertId}'})` : n.contentId && state.homeEmptyMode && !n.urgent ? `openContentDetail('${n.contentId}')` : `handleNoticeTap('${n.id}')`}" class="py-3 flex items-center justify-between gap-2.5 cursor-pointer ${idx > 0 ? "pt-dashed-top" : ""}">
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-1.5 mb-0.5">
-                      ${n.unread ? '<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:#FF3B30;"></span>' : ""}
-                      <span class="text-[11px] font-semibold" style="color:${n.urgent ? "#FF3B30" : n.kind === "policy" ? "#007AFF" : n.kind === "activity" ? "#1E8E3E" : "#FC742C"};">${n.streetName} · ${n.tag}</span>
-                      <span class="text-[11px] ml-auto shrink-0 tabular-nums" style="color:#8E8E93;">${n.time}</span>
-                    </div>
-                    <div class="text-[13px] font-semibold truncate" style="color:#1C1C1E;">${n.title}</div>
-                  </div>
-                  <span class="text-xs shrink-0" style="color:#C7C7CC;">›</span>
-                </div>`
-                )
-                .join("")}
-            </div>
+            ${
+              feedItems.length === 0
+                ? `<div class="pt-card p-5 text-center space-y-1">
+                    <div class="text-xs font-bold" style="color:#221E1B;">暂无最新通知</div>
+                    <div class="text-[11px]" style="color:#8A817A;">添加宠物并设置提醒后，到期预警与系统通知将推送到这里</div>
+                  </div>`
+                : `<div class="pt-card px-4 py-0.5">
+                    ${feedItems
+                      .map(
+                        (n, idx) => `
+                      <div onclick="handleNoticeTap('${n.id}')" class="py-3 flex items-center justify-between gap-2.5 cursor-pointer ${idx > 0 ? "pt-dashed-top" : ""}">
+                        <div class="min-w-0 flex-1">
+                          <div class="flex items-center gap-1.5 mb-0.5">
+                            ${n.unread ? '<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:#E2555A;"></span>' : ""}
+                            <span class="text-[11px] font-bold" style="color:${n.kind === "vaccine" ? "#E2555A" : n.kind === "remind" ? "#EA7A3D" : "#3B93E8"};">${n.source || "系统通知"} · ${n.tag}</span>
+                            <span class="text-[11px] ml-auto shrink-0 tabular-nums" style="color:#8A817A;">${n.time}</span>
+                          </div>
+                          <div class="text-[13px] font-semibold truncate" style="color:#221E1B;">${n.title}</div>
+                        </div>
+                        <span class="text-xs shrink-0" style="color:#C7C7CC;">›</span>
+                      </div>`
+                      )
+                      .join("")}
+                  </div>`
+            }
           </div>
         </div>
       `;
@@ -1870,24 +1810,15 @@
       const n = state.notifications.find((x) => x.id === noticeId);
       if (!n) return;
       n.unread = false;
-      if (n.lostAlertId) {
-        renderAll();
+      renderAll();
+      if (n.action === "remind-calendar") {
+        openSheet("remind-calendar");
+      } else if (n.lostAlertId) {
         openSheet("lost-detail", { id: n.lostAlertId });
       } else if (n.contentId) {
         openContentDetail(n.contentId);
-      } else if (n.postId) {
-        if (state.tier === 0) {
-          renderAll();
-          openSheet("upgrade-prompt", { requiredTier: 1, actionName: "查看邻里交流动态" });
-          return;
-        }
-        state.activeTab = "eco";
-        state.ecoSubTab = "community";
-        renderAll();
-        openPostDetail(n.postId);
       } else {
-        renderAll();
-        showToast("已标记该互动通知为已读");
+        showToast("已将该通知标记为已读");
       }
     }
 
@@ -3467,43 +3398,48 @@
             <button onclick="submitNewPost()" class="w-full py-3 rounded-full text-[13px] font-bold pt-btn-primary cursor-pointer">发布动态</button>
           </div>`;
       } else if (type === "all-notices") {
-        const filtered = state.notifications.filter((n) => state.homeFilter === "all" || n.kind === state.homeFilter);
+        const remindOnly = state.notifications.filter((n) => n.kind === "remind" || n.kind === "vaccine" || (n.kind === "system" && !n.streetId && !n.lostAlertId));
+        const filtered = remindOnly.filter((n) => state.homeFilter === "all" || n.kind === state.homeFilter);
         box.innerHTML = `
-          <div class="p-4 border-b flex items-center justify-between" style="border-color:rgba(60,60,67,0.12);">
-            <span class="font-bold text-[15px]">全部街道与生态通知</span>
-            <button onclick="closeSheet()" class="text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer" style="background:#FFF1E8;color:#FC742C;">关闭</button>
+          <div class="p-4 border-b flex items-center justify-between" style="border-color:rgba(234,122,61,0.12); background:#FDF8F3;">
+            <span class="font-bold text-[15px]" style="color:#221E1B;">全部提醒与系统通知</span>
+            <button onclick="closeSheet()" class="text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer" style="background:#FDECE2;color:#EA7A3D;">关闭</button>
           </div>
-          <div class="p-4 overflow-y-auto pt-scroll space-y-3 text-xs">
+          <div class="p-4 overflow-y-auto pt-scroll space-y-3 text-xs" style="background:#FDF8F3;">
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               ${[
                 ["all", "全部"],
-                ["policy", "街道政策"],
-                ["activity", "活动提醒"],
-                ["social", "互动消息"],
+                ["remind", "驱虫提醒"],
+                ["vaccine", "疫苗预警"],
+                ["system", "系统通知"],
               ]
                 .map(([k, label]) => {
                   const on = state.homeFilter === k;
-                  return `<button onclick="state.homeFilter='${k}';renderSheet();" class="shrink-0 px-3 py-1 rounded-full font-semibold border cursor-pointer" style="background:${on ? "#FFF1E8" : "#fff"}; border-color:${on ? "#FC742C" : "rgba(60,60,67,0.12)"}; color:${on ? "#FC742C" : "#8E8E93"};">${label}</button>`;
+                  return `<button onclick="state.homeFilter='${k}';renderSheet();" class="shrink-0 px-3 py-1 rounded-full font-bold border cursor-pointer" style="background:${on ? "#EA7A3D" : "#FFFFFF"}; border-color:${on ? "#EA7A3D" : "rgba(234,122,61,0.14)"}; color:${on ? "#FFFFFF" : "#8A817A"};">${label}</button>`;
                 })
                 .join("")}
             </div>
             <div class="pt-card px-3.5 py-1">
-              ${filtered
-                .map(
-                  (n, idx) => `
+              ${
+                filtered.length === 0
+                  ? `<div class="py-6 text-center" style="color:#8A817A;">暂无此类提醒通知</div>`
+                  : filtered
+                      .map(
+                        (n, idx) => `
                 <div onclick="handleNoticeTap('${n.id}')" class="py-3 cursor-pointer ${idx > 0 ? "pt-dashed-top" : ""}">
                   <div class="flex items-center justify-between gap-2 mb-1">
                     <div class="flex items-center gap-1.5">
-                      ${n.unread ? '<span class="w-2 h-2 rounded-full shrink-0" style="background:#FF3B30;"></span>' : ""}
-                      <span class="font-bold px-2 py-0.5 rounded-full" style="background:${n.kind === "policy" ? "#E8F2FF" : n.kind === "activity" ? "#EAF9EE" : "#FFF1E8"}; color:${n.kind === "policy" ? "#0062CC" : n.kind === "activity" ? "#1E8E3E" : "#FC742C"};">${n.streetName} · ${n.tag}</span>
+                      ${n.unread ? '<span class="w-2 h-2 rounded-full shrink-0" style="background:#E2555A;"></span>' : ""}
+                      <span class="font-bold px-2 py-0.5 rounded-full" style="background:${n.kind === "vaccine" ? "#FDECEB" : n.kind === "remind" ? "#FDECE2" : "#E8F4FE"}; color:${n.kind === "vaccine" ? "#E2555A" : n.kind === "remind" ? "#EA7A3D" : "#3B93E8"};">${n.source || "系统通知"} · ${n.tag}</span>
                     </div>
-                    <span style="color:#8E8E93;">${n.time}</span>
+                    <span style="color:#8A817A;">${n.time}</span>
                   </div>
-                  <div class="text-[13px] font-bold leading-snug">${n.title}</div>
-                  <div class="mt-1 leading-relaxed" style="color:#8E8E93;">${n.summary}</div>
+                  <div class="text-[13px] font-bold leading-snug" style="color:#221E1B;">${n.title}</div>
+                  <div class="mt-1 leading-relaxed" style="color:#8A817A;">${n.summary}</div>
                 </div>`
-                )
-                .join("")}
+                      )
+                      .join("")
+              }
             </div>
           </div>`;
       } else if (type === "lost-list") {
@@ -5098,8 +5034,8 @@
         title: "底部居中放大突出，聚焦当前提醒与最新通知",
         summary: "底部菜单栏中间的「提醒」采用放大凸起主按钮设计；页面已去掉科学养宠，专注承载「当前提醒」（含待办计数、日历与新增）与「最新通知」。",
         rules: [
-          "「当前提醒」支持一键打卡完成、展开后续待办、打开月视图日历与自定义新增提醒。",
-          "「最新通知」保留在同一页面，及时承接街道政策、活动提醒与本街道紧急寻宠广播。",
+          "「当前提醒」作为绝对主角：顶部暖杏仪表盘展示今日到期 / 全部待办 / 已完成计数与首要打卡卡片，下方直接展开全部近期提醒清单。",
+          "「最新通知」仅展示宠物健康到期预警与系统订阅通知，不包含任何社区或街道公告（社区公告与寻宠广播全部归口在「社区」Tab）。",
           "「好物」「足迹」与「科学养宠」均完整保留在原 5-Tab 版本中备用，本期提醒页保持纯粹聚焦。",
         ],
         apis: [
