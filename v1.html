@@ -2922,10 +2922,7 @@
                     </div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="togglePetLost('${p.id}')" class="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer" style="background:${p.lost && p.lost.active ? "#E2555A" : state.tier >= 1 ? "#FDECEB" : "#F5EFEA"}; color:${p.lost && p.lost.active ? "#FFFFFF" : state.tier >= 1 ? "#E2555A" : "#8A817A"};">
-                      ${p.lost && p.lost.active ? "已找回" : state.tier >= 1 ? "走失" : "🔒 走失"}
-                    </button>
-                    <button onclick="${p.status === "bound" ? `openSheet('show-card', { petId: '${p.id}' })` : `openSheet('bind-upgrade')`}" class="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer" style="background:${p.status === "bound" ? "#E8F4FE" : p.status === "nose_bound" ? "#E8F4FE" : "#E7F7EC"}; color:${p.status === "bound" ? "#3B93E8" : p.status === "nose_bound" ? "#3B93E8" : "#38A85B"};">
+                    <button onclick="${p.status === "bound" ? `openSheet('show-card', { petId: '${p.id}' })` : `openSheet('bind-upgrade')`}" class="px-3 py-1 rounded-full text-xs font-semibold cursor-pointer" style="background:${p.status === "bound" ? "#E8F4FE" : p.status === "nose_bound" ? "#E8F4FE" : "#E7F7EC"}; color:${p.status === "bound" ? "#3B93E8" : p.status === "nose_bound" ? "#3B93E8" : "#38A85B"};">
                       ${p.status === "bound" ? "亮证" : "升级"}
                     </button>
                   </div>
@@ -2965,10 +2962,6 @@
             <div onclick="openSheet('privacy-guide')" class="py-3 pt-dashed-top flex items-center justify-between cursor-pointer">
               <span class="inline-flex items-center gap-2.5 font-semibold" style="color:#221E1B;"><span class="w-7 h-7 rounded-xl inline-flex items-center justify-center" style="background:#E8F4FE; color:#3B93E8;">${uiIcon("list", "w-4 h-4")}</span>隐私与服务协议</span>
               <span class="text-xs" style="color:#8A817A;">查看 ›</span>
-            </div>
-            <div onclick="toggleSubscribe()" class="py-3 pt-dashed-top flex items-center justify-between cursor-pointer">
-              <span class="inline-flex items-center gap-2.5 font-semibold" style="color:#221E1B;"><span class="w-7 h-7 rounded-xl inline-flex items-center justify-center" style="background:#E7F7EC; color:#38A85B;">${uiIcon("shield", "w-4 h-4")}</span>微信订阅通知</span>
-              <span class="text-xs" style="color:#8A817A;">${state.subscribeOn ? "已开启" : "已暂停"} ›</span>
             </div>
             <div onclick="openSheet('account-delete')" class="py-3 pt-dashed-top flex items-center justify-between cursor-pointer">
               <span class="inline-flex items-center gap-2.5 font-semibold" style="color:#E2555A;"><span class="w-7 h-7 rounded-xl inline-flex items-center justify-center" style="background:#FDECEB; color:#E2555A;">${uiIcon("alert", "w-4 h-4")}</span>注销账号</span>
