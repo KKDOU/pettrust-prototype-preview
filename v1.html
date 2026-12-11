@@ -249,9 +249,9 @@
             </div>
             <ul class="mt-2 space-y-1 text-[var(--muted-foreground)]">
               <li>• 扫码/搜索加入社区、极简建档</li>
-              <li>• 查看街道政策/活动摘要</li>
+              <li>• 查看全部街道政策全文</li>
+              <li>• 街道活动不可查看与报名</li>
               <li>• 附近医院仅查看（不可赞/踩/评）</li>
-              <li>• 日常提醒与最新通知</li>
             </ul>
           </div>
           <div id="matrix-1" class="rounded-xl border p-3 transition cursor-pointer" onclick="setTier(1)">
@@ -260,7 +260,7 @@
               <span class="text-xs opacity-70">nose_bound</span>
             </div>
             <ul class="mt-2 space-y-1 text-[var(--muted-foreground)]">
-              <li>• 解锁街道政策/活动全文与报名</li>
+              <li>• 查看全部街道政策 + 活动详情与报名</li>
               <li>• 附近医院可点赞 👍 / 点踩 👎</li>
               <li>• 附近医院评论仅查看（不可评论）</li>
               <li>• 发布走失寻宠广播（含 3 张近照）</li>
@@ -1793,15 +1793,10 @@
             </div>
           </div>
 
-          <!-- 主角模块 1.5：宠物饲养时长 & 生日倒计时纪念卡 -->
+          <!-- 宠物陪伴与生日纪念卡（无多余大标题） -->
           ${
             !state.homeEmptyMode && state.pets.length > 0
-              ? `<div class="space-y-2">
-                  <div class="flex items-center justify-between px-1">
-                    <span class="text-[13px] font-bold" style="color:#221E1B;">陪伴天数 & 生日倒计时</span>
-                    <span class="text-[11px]" style="color:#8A817A;">点击可修改日期</span>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2.5">
+              ? `<div class="grid grid-cols-2 gap-2.5">
                     ${state.pets
                       .map((p, idx) => {
                         const ms = petMilestoneMeta(p);
@@ -1832,39 +1827,27 @@
                       </div>`;
                       })
                       .join("")}
-                  </div>
-                </div>`
+                  </div>`
               : ""
           }
 
-          <!-- 主角模块 2：1 秒速记常用场景（怕忘记，点一下立刻添） -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between px-1">
-              <span class="text-[13px] font-bold" style="color:#221E1B;">1 秒速记 · 怕忘记随时添</span>
-              <span class="text-[11px]" style="color:#8A817A;">点击快速预设</span>
-            </div>
-            <div class="grid grid-cols-5 gap-1.5 text-center">
-              ${quickTemplates
-                .map(
-                  (qt) => `
-                <button onclick="openSheet('remind-add',{tag:'${qt.tag}',title:'${qt.title}'})" class="pt-card py-2.5 px-1 flex flex-col items-center gap-1 cursor-pointer hover:opacity-90 transition">
-                  <span class="w-9 h-9 rounded-[14px] flex items-center justify-center text-base" style="background:${qt.bg};">${qt.icon}</span>
-                  <span class="text-[10.5px] font-bold" style="color:#221E1B;">${qt.label}</span>
-                </button>`
-                )
-                .join("")}
-            </div>
+          <!-- 快捷预设图标栏 -->
+          <div class="grid grid-cols-5 gap-1.5 text-center">
+            ${quickTemplates
+              .map(
+                (qt) => `
+              <button onclick="openSheet('remind-add',{tag:'${qt.tag}',title:'${qt.title}'})" class="pt-card py-2.5 px-1 flex flex-col items-center gap-1 cursor-pointer hover:opacity-90 transition">
+                <span class="w-9 h-9 rounded-[14px] flex items-center justify-center text-base" style="background:${qt.bg};">${qt.icon}</span>
+                <span class="text-[10.5px] font-bold" style="color:#221E1B;">${qt.label}</span>
+              </button>`
+              )
+              .join("")}
           </div>
 
-          <!-- 主角模块 3：倒计时清单（按 用药 / 驱虫 / 疫苗 / 买东西 / 洗护 筛选） -->
+          <!-- 分类筛选 + 倒计时卡片清单 -->
           ${
             !state.homeEmptyMode
               ? `<div class="space-y-2.5">
-                  <div class="flex items-center justify-between px-1">
-                    <h2 class="text-[14px] font-bold tracking-tight" style="color:#221E1B;">倒计时清单 (${filteredPending.length})</h2>
-                    <button onclick="openSheet('remind-calendar')" class="text-xs font-semibold cursor-pointer" style="color:#EA7A3D;">查看日历 ›</button>
-                  </div>
-
                   <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                     ${filterCats
                       .map(([k, label]) => {
@@ -2149,25 +2132,44 @@
                 : list
                     .map((c) => {
                       const isAct = c.kind === "activity";
+                      const actLocked = isAct && state.tier < 1;
+                      if (actLocked) {
+                        return `
+                  <div onclick="openSheet('upgrade-prompt',{requiredTier:1,actionName:'查看并报名街道线下活动'})" class="pt-card p-4 space-y-2.5 cursor-pointer" style="background:linear-gradient(180deg,#FFFFFF 0%,#FDF8F3 100%);">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold px-2 py-0.5 rounded-full" style="background:#EAF9EE; color:#1E8E3E;">线下活动 · ${c.category}</span>
+                      <span class="text-xs" style="color:#8A817A;">${c.publishedAt}</span>
+                    </div>
+                    <div class="rounded-2xl p-3 flex items-center justify-between gap-2.5" style="background:#F5EFEA;">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold flex items-center gap-1.5" style="color:#221E1B;">
+                          <span>🔒 仅</span>${vBadgeHtml(1, "sm")}<span>/</span>${vBadgeHtml(2, "sm")}<span>可查看与报名活动</span>
+                        </div>
+                        <div class="text-[11px] mt-0.5" style="color:#8A817A;">完成鼻纹认证即可查看本街道线下活动详情并报名</div>
+                      </div>
+                      <span class="shrink-0 px-3 py-1 rounded-full text-xs font-bold text-white" style="background:#EA7A3D;">去认证 ›</span>
+                    </div>
+                  </div>`;
+                      }
                       return `
                   <div class="pt-card p-4 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-xs font-bold px-2 py-0.5 rounded-full" style="background:${isAct ? "#EAF9EE" : "#E8F2FF"}; color:${isAct ? "#1E8E3E" : "#0062CC"};">${isAct ? "线下活动" : "街道政策"} · ${c.category}</span>
-                      <span class="text-xs" style="color:#8E8E93;">${c.publishedAt}</span>
+                      <span class="text-xs" style="color:#8A817A;">${c.publishedAt}</span>
                     </div>
-                    <div onclick="openContentDetail('${c.id}')" class="text-[14px] font-bold leading-snug cursor-pointer">${c.title}</div>
-                    <p class="text-xs leading-relaxed" style="color:#8E8E93;">${state.tier === 0 ? c.summary.slice(0, 32) + "…（绑定鼻纹看全文）" : c.summary}</p>
+                    <div onclick="openContentDetail('${c.id}')" class="text-[14px] font-bold leading-snug cursor-pointer" style="color:#221E1B;">${c.title}</div>
+                    <p class="text-xs leading-relaxed" style="color:#8A817A;">${c.summary}</p>
                     ${
                       isAct
                         ? `<div class="pt-2 pt-dashed-top flex items-center justify-between gap-2">
-                            <div class="text-xs" style="color:#8E8E93;">📍 ${c.location} · 已报 ${c.registeredCount}/${c.capacity}</div>
-                            <button onclick="toggleActivityRegister('${c.id}')" class="px-3 py-1 rounded-full text-xs font-bold cursor-pointer" style="background:${c.registered ? "#EAF9EE" : state.tier >= 1 ? "#FC742C" : "#FFF1E8"}; color:${c.registered ? "#1E8E3E" : state.tier >= 1 ? "#fff" : "#FC742C"};">
-                              ${c.registered ? "✓ 已报名" : state.tier >= 1 ? "立即报名" : "🔒 绑鼻纹报名"}
+                            <div class="text-xs" style="color:#8A817A;">📍 ${c.location} · 已报 ${c.registeredCount}/${c.capacity}</div>
+                            <button onclick="toggleActivityRegister('${c.id}')" class="px-3 py-1 rounded-full text-xs font-bold cursor-pointer" style="background:${c.registered ? "#EAF9EE" : "#EA7A3D"}; color:${c.registered ? "#1E8E3E" : "#FFFFFF"};">
+                              ${c.registered ? "✓ 已报名" : "立即报名"}
                             </button>
                           </div>`
                         : `<div class="pt-2 pt-dashed-top flex items-center justify-between">
-                            <span class="text-xs" style="color:#8E8E93;">发布方：${getStreet(c.streetId).name}服务站</span>
-                            <button onclick="openContentDetail('${c.id}')" class="text-xs font-bold cursor-pointer" style="color:#FC742C;">${state.tier === 0 ? "🔒 解锁全文" : "查看详情 ›"}</button>
+                            <span class="text-xs" style="color:#8A817A;">发布方：${getStreet(c.streetId).name}服务站</span>
+                            <button onclick="openContentDetail('${c.id}')" class="text-xs font-bold cursor-pointer" style="color:#EA7A3D;">查看详情 ›</button>
                           </div>`
                     }
                   </div>`;
@@ -3272,7 +3274,7 @@
         const c = state.contents.find((x) => x.id === payload.id);
         if (!c) return;
         const effectiveTier = state.homeEmptyMode ? 0 : state.tier;
-        const locked = effectiveTier === 0 && !c.featured;
+        const locked = c.kind === "policy" ? false : c.kind === "activity" ? effectiveTier < 1 : effectiveTier === 0 && !c.featured;
         const relProd = c.relatedProductId ? state.products.find((p) => p.id === c.relatedProductId) : null;
 
         if (c.kind === "science" && c.panels) {
@@ -3340,9 +3342,10 @@
             <div class="text-xs" style="color:#8E8E93;">${c.streetId ? getStreet(c.streetId).name : "全上海科学养宠"} · ${c.publishedAt}</div>
             ${
               locked
-                ? `<div class="rounded-2xl p-4 text-center space-y-2" style="background:#F4F4F7; border:1px solid rgba(60,60,67,0.12);">
-                    <div class="text-xs leading-relaxed" style="color:#8E8E93;">${c.summary}</div>
-                    <div class="text-xs font-bold pt-2" style="color:#EA7A3D;">🔒 绑定宠物鼻纹即可免费阅读全文并参与活动报名</div>
+                ? `<div class="rounded-2xl p-4 text-center space-y-2.5" style="background:#FDF8F3; border:1px solid rgba(234,122,61,0.16);">
+                    <div class="flex items-center justify-center gap-1.5">${vBadgeHtml(1, "md")}<span class="text-xs font-bold" style="color:#8A817A;">/</span>${vBadgeHtml(2, "md")}</div>
+                    <div class="text-xs font-bold" style="color:#221E1B;">🔒 街道线下活动仅对绿 V / 蓝 V 开放查看与报名</div>
+                    <div class="text-[11px]" style="color:#8A817A;">完成鼻纹生物认证后即可查看完整活动详情并免费报名</div>
                     <button onclick="openSheet('bind-upgrade')" class="px-4 py-2 rounded-full text-xs font-bold pt-btn-primary cursor-pointer">立即绑鼻纹解锁</button>
                   </div>`
                 : `<div class="text-[13px] leading-relaxed whitespace-pre-line">${c.body}</div>`
@@ -5207,8 +5210,8 @@
         title: "极简空态双入口 + 省市区级联搜索 + 附近医院分级评价",
         summary: "新用户空态时屏幕居中仅展示「扫码加入」与「搜索社区」两大入口；加入后聚焦「街道公告」与「附近医院」（已去掉邻里交流），并严格执行灰/绿/蓝 V 分级评价权限。",
         rules: [
-          "📷 扫码加入：微信扫社区码自动绑定该社区；首次扫码直接引导填写宠物名称、性别（公/母）、品种 3 项基本信息即可入群。",
-          "🔍 搜索社区：省 / 城市 / 区域全部采用下拉框级联选择，街道、小区或里弄号由客户自行输入（不给预设地址），命中数据库后一键「点击加入」。",
+          "📢 街道公告权限：街道政策对所有等级（含灰 V）全部开放查看全文；街道线下活动仅绿 V 与蓝 V 可查看详情及报名。",
+          "📷 扫码 / 🔍 搜索入群：扫码自动绑定社区并极简建档；搜索支持省/市/区三级下拉 + 手动输入街道/小区/里弄号。",
           "🏥 附近医院评价权限：灰 V 仅查看；绿 V 与蓝 V 可点赞 👍 / 点踩 👎；仅蓝 V 可发表评论，绿 V 和灰 V 仅查看评论。",
         ],
         apis: [
