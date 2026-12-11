@@ -390,7 +390,7 @@
 
     const state = {
       tier: 0, // 0 = 未绑定, 1 = 仅鼻纹, 2 = 鼻纹+芯片
-      activeTab: "eco", // 一期 3-Tab 默认进「社区」：eco(社区) | home(提醒) | me(档案)
+      activeTab: "home", // 一期 3-Tab 默认进「提醒」：eco(社区) | home(提醒) | me(档案)
       homeFilter: "all",
       homeEmptyMode: false,
       remindersExpanded: false,
@@ -5292,7 +5292,7 @@
     }
 
     function renderAll() {
-      if (!["eco", "home", "me"].includes(state.activeTab)) state.activeTab = "eco";
+      if (!["eco", "home", "me"].includes(state.activeTab)) state.activeTab = "home";
       const navTitles = { eco: "社区", home: "提醒", me: "档案" };
       document.getElementById("wx-nav-title").textContent = navTitles[state.activeTab];
       const navVEl = document.getElementById("wx-nav-v");
