@@ -1727,63 +1727,51 @@
 
       return `
         <div class="space-y-4">
-          <!-- 主角模块 1：养宠防忘 · 倒计时总览主卡 -->
-          <div class="rounded-[26px] p-4 space-y-3.5" style="background:linear-gradient(145deg,#FAE6D8 0%,#FDF2EA 62%,#FFFFFF 100%); border:1px solid rgba(234,122,61,0.18); box-shadow:0 10px 26px rgba(138,86,52,0.08);">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <div class="text-[18px] font-extrabold tracking-tight" style="color:#221E1B;">养宠提醒 · 防忘倒计时</div>
-                <div class="text-[11px] font-medium mt-0.5 tabular-nums" style="color:#7A726B;">12月10日 · 周四 · 用药 / 驱虫 / 疫苗 / 囤货</div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openSheet('remind-calendar')" class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full bg-white cursor-pointer" style="border:1px solid rgba(234,122,61,0.16); color:#221E1B;">${uiIcon("calendar", "w-3.5 h-3.5")} 日历</button>
-                <button onclick="openSheet('remind-add')" class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1.5 rounded-full pt-btn-primary cursor-pointer">${uiIcon("plus", "w-3.5 h-3.5")} 新增</button>
-              </div>
-            </div>
-
-            <!-- 三格倒计时仪表盘 -->
+          <!-- 主角模块 1：极简暖杏倒计时主卡（去冗余标题：数据概览 → 最急焦点 → 日历/+新增） -->
+          <div class="rounded-[26px] p-4 space-y-3" style="background:linear-gradient(155deg,#FAE6D8 0%,#FDF2EA 58%,#FFFFFF 100%); border:1px solid rgba(234,122,61,0.16); box-shadow:0 10px 26px rgba(138,86,52,0.08);">
+            <!-- 1. 三格倒计时概览 -->
             <div class="grid grid-cols-3 gap-2 text-center">
               <div class="rounded-2xl py-2.5 px-2 bg-white/92" style="border:1px solid rgba(234,122,61,0.10);">
-                <div class="text-[18px] font-extrabold tabular-nums leading-none" style="color:${!state.homeEmptyMode && todayDueCount > 0 ? "#E2555A" : "#221E1B"};">${state.homeEmptyMode ? 0 : todayDueCount}</div>
+                <div class="text-[20px] font-extrabold tabular-nums leading-none" style="color:${!state.homeEmptyMode && todayDueCount > 0 ? "#E2555A" : "#221E1B"};">${state.homeEmptyMode ? 0 : todayDueCount}</div>
                 <div class="text-[10.5px] font-semibold mt-1" style="color:#8A817A;">今日必做</div>
               </div>
               <div class="rounded-2xl py-2.5 px-2 bg-white/92" style="border:1px solid rgba(234,122,61,0.10);">
-                <div class="text-[18px] font-extrabold tabular-nums leading-none" style="color:#EA7A3D;">${state.homeEmptyMode ? 0 : weekDueCount}</div>
+                <div class="text-[20px] font-extrabold tabular-nums leading-none" style="color:#EA7A3D;">${state.homeEmptyMode ? 0 : weekDueCount}</div>
                 <div class="text-[10.5px] font-semibold mt-1" style="color:#8A817A;">7天内倒计时</div>
               </div>
               <div class="rounded-2xl py-2.5 px-2 bg-white/92" style="border:1px solid rgba(234,122,61,0.10);">
-                <div class="text-[18px] font-extrabold tabular-nums leading-none" style="color:#38A85B;">${state.homeEmptyMode ? 0 : doneReminders.length}</div>
+                <div class="text-[20px] font-extrabold tabular-nums leading-none" style="color:#38A85B;">${state.homeEmptyMode ? 0 : doneReminders.length}</div>
                 <div class="text-[10.5px] font-semibold mt-1" style="color:#8A817A;">已打卡</div>
               </div>
             </div>
 
-            <!-- 最急倒计时焦点卡 / 空态 -->
+            <!-- 2. 最急倒计时焦点卡 / 空态 -->
             ${
               showCalmHero
                 ? `<div class="rounded-[20px] p-4 bg-white space-y-3" style="border:1px solid rgba(234,122,61,0.12);">
                     <div class="flex items-center gap-3">
                       <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 text-xl" style="background:#FDECE2;">⏰</div>
                       <div class="min-w-0">
-                        <div class="text-[15px] font-bold leading-snug" style="color:#221E1B;">${state.homeEmptyMode ? "怕忘记喂药、驱虫或买粮？" : "太棒了！所有待办都已打卡完成"}</div>
-                        <div class="text-xs mt-0.5 leading-relaxed" style="color:#8A817A;">${state.homeEmptyMode ? "记下用药时间、驱虫周期或猫砂余量，到期前自动倒计时提醒你。" : "可以随时点击下方快捷场景新增下一次倒计时提醒。"}</div>
+                        <div class="text-[15px] font-bold leading-snug" style="color:#221E1B;">${state.homeEmptyMode ? "怕忘记喂药、驱虫或买粮？" : "太棒了！今日待办已全部完成"}</div>
+                        <div class="text-xs mt-0.5 leading-relaxed" style="color:#8A817A;">${state.homeEmptyMode ? "记下用药、驱虫或囤货时间，到期前自动倒计时提醒。" : "随时点击下方新增下一次倒计时提醒。"}</div>
                       </div>
                     </div>
-                    <button onclick="${state.homeEmptyMode ? "openSheet('pet-add')" : "openSheet('remind-add')"}" class="w-full py-2.5 rounded-full text-xs font-bold pt-btn-primary cursor-pointer">${state.homeEmptyMode ? "+ 10 秒添加宠物并开启提醒" : "+ 新增一条倒计时提醒"}</button>
                   </div>`
                 : (() => {
                     const tagMeta = reminderTagMeta(topReminder.tag);
                     const cd = countdownMeta(topReminder.date);
-                    return `<div class="rounded-[20px] p-3.5 bg-white space-y-2.5" style="border:1.5px solid rgba(234,122,61,0.24); box-shadow:0 6px 16px rgba(234,122,61,0.08);">
+                    return `<div class="rounded-[20px] p-3.5 bg-white space-y-2.5" style="border:1.5px solid rgba(234,122,61,0.22); box-shadow:0 6px 16px rgba(234,122,61,0.07);">
                       <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5 min-w-0">
-                          <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full" style="background:${tagMeta.bg}; color:${tagMeta.color};">${tagMeta.label}</span>
-                          <span class="text-[11px] font-bold" style="color:#221E1B;">${topReminder.petName}</span>
-                          ${topReminder.repeat ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full" style="background:#FDF8F3; color:#8A817A;">${topReminder.repeat}</span>` : ""}
+                          <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full shrink-0" style="background:${tagMeta.bg}; color:${tagMeta.color};">${tagMeta.label}</span>
+                          <span class="text-[12px] font-bold truncate" style="color:#221E1B;">${topReminder.petName}</span>
+                          ${topReminder.repeat ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full truncate" style="background:#FDF8F3; color:#8A817A;">${topReminder.repeat}</span>` : ""}
                         </div>
                         <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full tabular-nums shrink-0" style="background:${cd.bg}; color:${cd.color};">⏰ ${topReminder.dueText || cd.longText}</span>
                       </div>
                       <div class="flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                          <div class="text-[16px] font-extrabold tracking-tight leading-snug truncate" style="color:#221E1B;">${topReminder.title}</div>
+                          <div class="text-[15.5px] font-extrabold tracking-tight leading-snug truncate" style="color:#221E1B;">${topReminder.title}</div>
                           <div class="text-[11px] mt-0.5 truncate" style="color:#8A817A;">${topReminder.note || "打卡后自动记录到宠物档案"}</div>
                         </div>
                         <button onclick="toggleReminder('${topReminder.id}')" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold pt-btn-primary cursor-pointer">✓ 完成</button>
@@ -1791,6 +1779,18 @@
                     </div>`;
                   })()
             }
+
+            <!-- 3. 底部对称双操作栏（提醒日历 | + 新增提醒） -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="openSheet('remind-calendar')" class="py-2.5 rounded-full text-xs font-bold bg-white inline-flex items-center justify-center gap-1.5 cursor-pointer hover:opacity-95 transition" style="border:1px solid rgba(234,122,61,0.18); color:#221E1B;">
+                ${uiIcon("calendar", "w-4 h-4")}
+                <span>提醒日历</span>
+              </button>
+              <button onclick="${state.homeEmptyMode ? "openSheet('pet-add')" : "openSheet('remind-add')"}" class="py-2.5 rounded-full text-xs font-bold pt-btn-primary inline-flex items-center justify-center gap-1 cursor-pointer hover:opacity-95 transition">
+                ${uiIcon("plus", "w-4 h-4")}
+                <span>${state.homeEmptyMode ? "添加宠物" : "新增提醒"}</span>
+              </button>
+            </div>
           </div>
 
           <!-- 主角模块 1.5：宠物饲养时长 & 生日倒计时纪念卡 -->
