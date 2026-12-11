@@ -442,14 +442,15 @@
       ownerProfile: { nickname: "豆包麻麻", gender: "female" }, // gender: male | female | ""
       draftOwnerGender: "female",
       pets: [
-        { id: "pet-1", species: "dog", name: "豆包", sex: "male", breed: "柯基", birth: "2024-05-12", status: "profile", chip: "", lost: { active: false, place: "静安公园北门附近", note: "戴蓝色胸背带，亲人", phone: "138****8024", reportedAt: "" } },
-        { id: "pet-2", species: "cat", name: "汤圆", sex: "female", breed: "英短银渐层", birth: "2023-11-03", status: "profile", chip: "", lost: { active: false, place: "静安寺街道小区", note: "胆小易受惊", phone: "138****8024", reportedAt: "" } },
+        { id: "pet-1", species: "dog", name: "豆包", sex: "male", breed: "柯基", birth: "2024-12-18", adoptedDate: "2025-02-20", status: "profile", chip: "", lost: { active: false, place: "静安公园北门附近", note: "戴蓝色胸背带，亲人", phone: "138****8024", reportedAt: "" } },
+        { id: "pet-2", species: "cat", name: "汤圆", sex: "female", breed: "英短银渐层", birth: "2024-03-20", adoptedDate: "2024-06-01", status: "profile", chip: "", lost: { active: false, place: "静安寺街道小区", note: "胆小易受惊", phone: "138****8024", reportedAt: "" } },
       ],
       reminders: [
         { id: "rem-med-1", date: "2026-12-10", petName: "豆包", title: "喂益生菌（早晚各半袋）", dueText: "今天 20:00", tag: "med", repeat: "每天 · 还剩 2 天", note: "拌温水或狗粮，饭后半小时喂", done: false },
         { id: "rem-1", date: "2026-12-10", petName: "豆包", title: "体外驱虫滴剂", dueText: "今天到期", tag: "deworm", repeat: "每月循环", note: "滴完 48 小时内不要洗澡", done: false },
         { id: "rem-2", date: "2026-12-13", petName: "豆包", title: "狂犬疫苗年度加强", dueText: "3 天后到期", tag: "vaccine", repeat: "每年循环", note: "记得带《免疫证明》去定点医院", done: false },
         { id: "rem-shop-1", date: "2026-12-15", petName: "汤圆", title: "买混合猫砂 2 袋 + 冻干主粮", dueText: "5 天后断粮", tag: "shop", repeat: "囤货提醒", note: "家里余量约够 5 天，提前下单", done: false },
+        { id: "rem-bday-1", date: "2026-12-18", petName: "豆包", title: "豆包 2 岁生日提醒 🎂", dueText: "8 天后生日", tag: "birthday", repeat: "每年循环", note: "准备宠物小蛋糕和新玩具，拍生日纪念照", done: false },
         { id: "rem-5", date: "2026-12-20", petName: "汤圆", title: "洗澡、剪指甲与清洁耳道", dueText: "10 天后", tag: "care", repeat: "每 3 周", note: "洗完吹透底层绒毛防着凉", done: false },
         { id: "rem-4", date: "2026-12-05", petName: "豆包", title: "体内驱虫打卡", dueText: "12月05日", tag: "deworm", repeat: "每季度", note: "已按体重喂服 1 片", done: true },
       ],
@@ -1616,6 +1617,69 @@
       return `<svg viewBox="0 0 48 48" class="w-11 h-11 shrink-0"><circle cx="24" cy="24" r="22" fill="#FFFFFF"/><path d="M10 21l3-11 9 7zM38 21l-3-11-9 7z" fill="#E98A3A"/><circle cx="24" cy="27" r="12.5" fill="#F59E4B"/><ellipse cx="24" cy="31" rx="8.5" ry="6.5" fill="#FFF7ED"/><circle cx="19.5" cy="26" r="1.8" fill="#221E1B"/><circle cx="28.5" cy="26" r="1.8" fill="#221E1B"/><ellipse cx="24" cy="29.5" rx="2.3" ry="1.6" fill="#221E1B"/></svg>`;
     }
 
+    function petMilestoneMeta(pet) {
+      const todayUtc = Date.UTC(2026, 11, 10);
+      // 饲养时长（自接回家日期起）
+      const adoptStr = pet.adoptedDate || pet.birth || "2025-01-01";
+      const ap = adoptStr.split("-").map(Number);
+      const adoptUtc = ap.length === 3 ? Date.UTC(ap[0], ap[1] - 1, ap[2]) : todayUtc;
+      const companionDays = Math.max(1, Math.round((todayUtc - adoptUtc) / 86400000));
+      const cYears = Math.floor(companionDays / 365);
+      const cMonths = Math.floor((companionDays % 365) / 30);
+      const companionDuration = cYears > 0 ? `${cYears}年${cMonths > 0 ? cMonths + "个月" : ""}` : cMonths > 0 ? `${cMonths}个月` : `${companionDays}天`;
+
+      // 下一次生日倒计时
+      const birthStr = pet.birth || "2024-06-01";
+      const bp = birthStr.split("-").map(Number);
+      let nextYear = 2026;
+      const bMonth = bp[1] || 6;
+      const bDay = bp[2] || 1;
+      let nextBdayUtc = Date.UTC(nextYear, bMonth - 1, bDay);
+      if (nextBdayUtc < todayUtc) {
+        nextYear = 2027;
+        nextBdayUtc = Date.UTC(nextYear, bMonth - 1, bDay);
+      }
+      const bdayCountdown = Math.max(0, Math.round((nextBdayUtc - todayUtc) / 86400000));
+      const turningAge = Math.max(1, nextYear - (bp[0] || 2024));
+      const nextBdayDateStr = `${nextYear}-${String(bMonth).padStart(2, "0")}-${String(bDay).padStart(2, "0")}`;
+      const bdayShort = `${bMonth}月${bDay}日`;
+      return { companionDays, companionDuration, adoptStr, birthStr, bdayCountdown, turningAge, nextBdayDateStr, bdayShort };
+    }
+
+    function savePetMilestone(petId) {
+      const pet = state.pets.find((p) => p.id === petId);
+      if (!pet) return;
+      const newBirth = (document.getElementById("pm-birth")?.value || "").trim();
+      const newAdopt = (document.getElementById("pm-adopt")?.value || "").trim();
+      const autoRemind = !!document.getElementById("pm-auto-bday")?.checked;
+      if (newBirth) pet.birth = newBirth;
+      if (newAdopt) pet.adoptedDate = newAdopt;
+      if (autoRemind) {
+        const ms = petMilestoneMeta(pet);
+        const existing = state.reminders.find((r) => r.tag === "birthday" && r.petName === pet.name && !r.done);
+        if (existing) {
+          existing.date = ms.nextBdayDateStr;
+          existing.title = `${pet.name} ${ms.turningAge} 岁生日提醒 🎂`;
+          existing.dueText = ms.bdayCountdown === 0 ? "今天生日 🎂" : `${ms.bdayCountdown} 天后生日`;
+        } else {
+          state.reminders.unshift({
+            id: "rem-bday-" + Date.now(),
+            date: ms.nextBdayDateStr,
+            petName: pet.name,
+            title: `${pet.name} ${ms.turningAge} 岁生日提醒 🎂`,
+            dueText: ms.bdayCountdown === 0 ? "今天生日 🎂" : `${ms.bdayCountdown} 天后生日`,
+            tag: "birthday",
+            repeat: "每年循环",
+            note: "提前准备宠物小蛋糕与生日礼物",
+            done: false,
+          });
+        }
+      }
+      closeSheet();
+      renderAll();
+      showToast(`已更新「${pet.name}」的饲养时间与生日提醒`);
+    }
+
     function countdownMeta(dateStr) {
       const parts = (dateStr || "").split("-").map(Number);
       if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) {
@@ -1649,7 +1713,7 @@
         { tag: "deworm", icon: "🛡️", label: "驱虫", title: "月度内外驱虫", bg: "#FDECE2", color: "#EA7A3D" },
         { tag: "vaccine", icon: "💉", label: "疫苗", title: "年度疫苗加强针", bg: "#FDECEB", color: "#E2555A" },
         { tag: "shop", icon: "🛒", label: "买东西", title: "买主粮 / 猫砂 / 尿垫", bg: "#FEF3DE", color: "#D97706" },
-        { tag: "care", icon: "🛁", label: "洗护", title: "洗澡 / 剪指甲 / 洁耳", bg: "#E8F4FE", color: "#3B93E8" },
+        { tag: "birthday", icon: "🎂", label: "生日", title: "毛孩子生日纪念派对", bg: "#FFEAF2", color: "#DB2777" },
       ];
       const filterCats = [
         ["all", "全部"],
@@ -1657,6 +1721,7 @@
         ["deworm", "🛡️ 驱虫"],
         ["vaccine", "💉 疫苗"],
         ["shop", "🛒 买东西"],
+        ["birthday", "🎂 生日"],
         ["care", "🛁 洗护"],
       ];
 
@@ -1727,6 +1792,50 @@
                   })()
             }
           </div>
+
+          <!-- 主角模块 1.5：宠物饲养时长 & 生日倒计时纪念卡 -->
+          ${
+            !state.homeEmptyMode && state.pets.length > 0
+              ? `<div class="space-y-2">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="text-[13px] font-bold" style="color:#221E1B;">饲养陪伴 & 生日倒计时</span>
+                    <span class="text-[11px]" style="color:#8A817A;">点击可修改日期</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    ${state.pets
+                      .map((p, idx) => {
+                        const ms = petMilestoneMeta(p);
+                        return `
+                      <div onclick="openSheet('pet-milestone-edit',{petId:'${p.id}'})" class="pt-card p-3 space-y-2 cursor-pointer hover:opacity-95 transition">
+                        <div class="flex items-center justify-between gap-1.5">
+                          <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="w-7 h-7 rounded-xl overflow-hidden shrink-0" style="background:${idx === 0 ? "#FDECE2" : "#E8F4FE"};">${walkPetAvatarSvg(p.species, idx === 0 ? "#FDECE2" : "#E8F4FE")}</span>
+                            <span class="text-[13px] font-extrabold truncate" style="color:#221E1B;">${p.name}</span>
+                          </div>
+                          <span class="text-[10px] font-semibold shrink-0" style="color:#8A817A;">设置 ›</span>
+                        </div>
+                        <div class="rounded-xl px-2.5 py-1.5" style="background:#FDF8F3;">
+                          <div class="text-[10px]" style="color:#8A817A;">已饲养陪伴</div>
+                          <div class="flex items-baseline gap-1 mt-0.5 tabular-nums">
+                            <span class="text-[16px] font-extrabold" style="color:#EA7A3D;">${ms.companionDays}</span>
+                            <span class="text-[10px] font-bold" style="color:#7A726B;">天</span>
+                            <span class="text-[10px] ml-auto" style="color:#8A817A;">${ms.companionDuration}</span>
+                          </div>
+                        </div>
+                        <div class="rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1" style="background:#FFEAF2;">
+                          <div class="min-w-0">
+                            <div class="text-[10px] font-bold" style="color:#DB2777;">🎂 ${ms.bdayShort} 生日</div>
+                            <div class="text-[10px] tabular-nums" style="color:#9D174D;">${ms.bdayCountdown === 0 ? "就是今天！" : `还有 ${ms.bdayCountdown} 天`}</div>
+                          </div>
+                          <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-white shrink-0" style="color:#DB2777;">${ms.turningAge}岁</span>
+                        </div>
+                      </div>`;
+                      })
+                      .join("")}
+                  </div>
+                </div>`
+              : ""
+          }
 
           <!-- 主角模块 2：1 秒速记常用场景（怕忘记，点一下立刻添） -->
           <div class="space-y-2">
@@ -4182,6 +4291,7 @@
                   <option value="deworm" ${prefillTag === "deworm" ? "selected" : ""}>🛡️ 驱虫</option>
                   <option value="vaccine" ${prefillTag === "vaccine" ? "selected" : ""}>💉 疫苗</option>
                   <option value="shop" ${prefillTag === "shop" ? "selected" : ""}>🛒 买东西 / 囤货</option>
+                  <option value="birthday" ${prefillTag === "birthday" ? "selected" : ""}>🎂 宠物生日</option>
                   <option value="care" ${prefillTag === "care" ? "selected" : ""}>🛁 洗护 / 日常</option>
                 </select>
               </div>
@@ -4459,6 +4569,35 @@
             <textarea id="hosp-comment-input" rows="4" placeholder="分享你的真实就诊、免疫或急诊体验（仅蓝 V 双认证宠友可发表评论）..." class="w-full p-3 rounded-2xl border bg-white text-[13px] outline-none" style="border-color:rgba(234,122,61,0.22); color:#221E1B;"></textarea>
             <button onclick="submitHospitalComment('${h.id}')" class="w-full py-3 rounded-full text-[13px] font-bold pt-btn-primary cursor-pointer">发布真实评价</button>
           </div>`;
+      } else if (type === "pet-milestone-edit") {
+        const pet = state.pets.find((p) => p.id === payload.petId) || state.pets[0];
+        const ms = petMilestoneMeta(pet);
+        box.innerHTML = `
+          <div class="p-4 border-b flex items-center justify-between" style="border-color:rgba(234,122,61,0.12); background:#FDF8F3;">
+            <div class="font-bold text-[15px]" style="color:#221E1B;">🎂 设置「${pet.name}」饲养时间与生日</div>
+            <button onclick="closeSheet()" class="text-xs font-bold px-3 py-1 rounded-full cursor-pointer" style="background:#FDECE2; color:#EA7A3D;">取消</button>
+          </div>
+          <div class="p-4 space-y-3.5 text-xs" style="background:#FDF8F3;">
+            <div class="rounded-2xl p-3 flex items-center justify-between gap-2 bg-white" style="border:1px solid rgba(234,122,61,0.14);">
+              <div>
+                <div class="font-bold text-[13px]" style="color:#221E1B;">已陪伴 ${ms.companionDays} 天（${ms.companionDuration}）</div>
+                <div class="text-[11px] mt-0.5" style="color:#DB2777;">🎂 下次生日：${ms.nextBdayDateStr}（还有 ${ms.bdayCountdown} 天满 ${ms.turningAge} 岁）</div>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label for="pm-adopt" class="block font-bold" style="color:#221E1B;">开始饲养日期（接回家那天）</label>
+              <input id="pm-adopt" type="date" value="${ms.adoptStr}" class="w-full px-3 py-2.5 rounded-2xl border bg-white text-[13px]" style="border-color:rgba(234,122,61,0.22);" />
+            </div>
+            <div class="space-y-1">
+              <label for="pm-birth" class="block font-bold" style="color:#221E1B;">宠物出生日期（生日）</label>
+              <input id="pm-birth" type="date" value="${ms.birthStr}" class="w-full px-3 py-2.5 rounded-2xl border bg-white text-[13px]" style="border-color:rgba(234,122,61,0.22);" />
+            </div>
+            <label class="pt-card p-3 flex items-center gap-2.5 cursor-pointer">
+              <input id="pm-auto-bday" type="checkbox" checked class="w-4 h-4 accent-[#EA7A3D] cursor-pointer" />
+              <span class="font-semibold" style="color:#221E1B;">自动同步/更新每年生日倒计时提醒</span>
+            </label>
+            <button onclick="savePetMilestone('${pet.id}')" class="w-full py-3 rounded-full text-[13px] font-bold pt-btn-primary cursor-pointer">保存饲养时间与生日提醒</button>
+          </div>`;
       }
     }
 
@@ -4633,6 +4772,7 @@
       if (tag === "vaccine") return { label: "💉 疫苗", bg: "#FDECEB", color: "#E2555A" };
       if (tag === "deworm") return { label: "🛡️ 驱虫", bg: "#FDECE2", color: "#EA7A3D" };
       if (tag === "shop" || tag === "food") return { label: "🛒 买东西", bg: "#FEF3DE", color: "#D97706" };
+      if (tag === "birthday") return { label: "🎂 生日", bg: "#FFEAF2", color: "#DB2777" };
       if (tag === "care") return { label: "🛁 洗护", bg: "#E8F4FE", color: "#3B93E8" };
       return { label: "⏰ 日常", bg: "#F5EFEA", color: "#7A726B" };
     }
