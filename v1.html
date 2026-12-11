@@ -190,10 +190,10 @@
           <div id="phone-screen" class="p-4 pb-20"></div>
         </div>
 
-        <!-- PawCare 风格底部 3-Tab 导航栏：社区 · 提醒 · 档案（好物与足迹已剥离预留） -->
-        <nav class="shrink-0 h-[66px] flex items-center justify-around px-3 relative z-10" style="background:#FFFFFF; border-top:1px solid rgba(234,122,61,0.11); box-shadow:0 -4px 16px rgba(138,86,52,0.04);">
+        <!-- PawCare 风格底部 3-Tab 导航栏：社区 · 提醒(中间放大突出) · 档案 -->
+        <nav class="shrink-0 h-[68px] flex items-center justify-around px-3 relative z-10 overflow-visible" style="background:#FFFFFF; border-top:1px solid rgba(234,122,61,0.11); box-shadow:0 -4px 16px rgba(138,86,52,0.05);">
           <button onclick="switchTab('eco')" id="tab-btn-eco" class="flex flex-col items-center justify-center gap-0.5 flex-1 py-1 cursor-pointer transition"></button>
-          <button onclick="switchTab('home')" id="tab-btn-home" class="flex flex-col items-center justify-center gap-0.5 flex-1 py-1 cursor-pointer transition"></button>
+          <button onclick="switchTab('home')" id="tab-btn-home" class="flex flex-col items-center justify-center gap-0.5 flex-1 py-1 cursor-pointer transition relative"></button>
           <button onclick="switchTab('me')" id="tab-btn-me" class="flex flex-col items-center justify-center gap-0.5 flex-1 py-1 cursor-pointer transition"></button>
         </nav>
 
@@ -247,11 +247,10 @@
               <span class="text-xs opacity-70">profile</span>
             </div>
             <ul class="mt-2 space-y-1 text-[var(--muted-foreground)]">
-              <li>• 极简注册/建档即用</li>
-              <li>• 看街道政策/活动摘要</li>
-              <li>• 看科学养宠精选</li>
-              <li>• 不可查看邻里交流（提示绑鼻纹/芯片）</li>
-              <li>• 商城浏览 & 开售预约</li>
+              <li>• 扫码/搜索加入社区、极简建档</li>
+              <li>• 查看街道政策/活动摘要</li>
+              <li>• 附近医院仅查看（不可赞/踩/评）</li>
+              <li>• 日常提醒与最新通知</li>
             </ul>
           </div>
           <div id="matrix-1" class="rounded-xl border p-3 transition cursor-pointer" onclick="setTier(1)">
@@ -260,12 +259,10 @@
               <span class="text-xs opacity-70">nose_bound</span>
             </div>
             <ul class="mt-2 space-y-1 text-[var(--muted-foreground)]">
-              <li>• 解锁全部政策与科普全文</li>
-              <li>• 在线报名街道线下活动</li>
-              <li>• 邻里交流可看 + 点赞（不可发信息）</li>
+              <li>• 解锁街道政策/活动全文与报名</li>
+              <li>• 附近医院可点赞 👍 / 点踩 👎</li>
+              <li>• 附近医院评论仅查看（不可评论）</li>
               <li>• 发布走失寻宠广播（含 3 张近照）</li>
-              <li>• 浏览附近萌宠名片</li>
-              <li>• 预留商城认证会员价</li>
             </ul>
           </div>
           <div id="matrix-2" class="rounded-xl border p-3 transition cursor-pointer" onclick="setTier(2)">
@@ -274,11 +271,10 @@
               <span class="text-xs opacity-70">bound</span>
             </div>
             <ul class="mt-2 space-y-1 text-[var(--muted-foreground)]">
-              <li>• 唯一可发信息（发帖 / 评论 / 打招呼）</li>
-              <li>• 晒出行足迹 & 旅行打卡到邻里圈</li>
-              <li>• 出行里程周榜/月榜正式上榜</li>
-              <li>• 完整电子身份卡 & 走失保护</li>
-              <li>• 预留里程换券 & 街道团购</li>
+              <li>• 拥有绿 V 全部权益</li>
+              <li>• 附近医院可 👍/👎 且可发表评论</li>
+              <li>• 完整电子身份证亮证与芯片核验</li>
+              <li>• 全街道走失预警与免疫年审提醒</li>
             </ul>
           </div>
         </div>
@@ -288,17 +284,14 @@
       <div class="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span class="text-[var(--muted-foreground)] font-medium">快速体验重点场景：</span>
         <div class="flex flex-wrap gap-2">
-          <button onclick="jumpScenario('home-remind')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">提醒打卡 & 去补货</button>
-          <button onclick="jumpScenario('eco-activity')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">街道活动报名</button>
-          <button onclick="jumpScenario('eco-community')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">邻里交流发帖</button>
-          <button onclick="jumpScenario('eco-mall')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">好物商城预留通道</button>
-          <button onclick="jumpScenario('walk-travel')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">世界旅行打卡足迹</button>
-          <button onclick="jumpScenario('walk-nearby')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">附近萌宠 & 打招呼</button>
-          <button onclick="openSheet('hospitals')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">附近宠物医院</button>
+          <button onclick="setHomeEmptyMode(true);switchTab('eco');" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">新用户空态（扫码/搜索）</button>
+          <button onclick="state.scanStep='qr';openSheet('community-scan');" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">📷 扫码入群建档</button>
+          <button onclick="openSheet('community-search')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">🔍 省市区搜索社区</button>
+          <button onclick="state.homeEmptyMode=false;state.activeTab='eco';state.ecoSubTab='hospitals';renderAll();" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">🏥 附近医院赞踩/评论</button>
+          <button onclick="state.homeEmptyMode=false;switchTab('home');" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">🔔 当前提醒 & 通知</button>
           <button onclick="openSheet('chip-service')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">芯片登记与查询</button>
           <button onclick="openSheet('show-card')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">一键亮证</button>
           <button onclick="openSheet('lost-center')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">走失发布与开关</button>
-          <button onclick="jumpScenario('walk-rank')" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">街道/全上海里程榜</button>
         </div>
       </div>
     </aside>
@@ -356,20 +349,42 @@
 
     const ALL_STREETS = SH_DISTRICTS.flatMap((d) => d.streets);
 
-    // 社区精准搜索数据库（覆盖城市区域 -> 街道名称 / 小区名 / 里弄号）
+    // 省 -> 市 -> 区 三级联动下拉数据
+    const REGION_TREE = {
+      "上海市": {
+        "上海市": ["静安区", "徐汇区", "长宁区", "黄浦区", "浦东新区", "杨浦区", "普陀区", "虹口区", "闵行区"],
+      },
+      "北京市": {
+        "北京市": ["朝阳区", "海淀区", "东城区", "西城区"],
+      },
+      "江苏省": {
+        "苏州市": ["姑苏区", "工业园区", "吴中区"],
+        "南京市": ["鼓楼区", "玄武区", "建邺区"],
+      },
+      "浙江省": {
+        "杭州市": ["西湖区", "上城区", "滨江区"],
+        "宁波市": ["海曙区", "鄞州区"],
+      },
+      "广东省": {
+        "深圳市": ["南山区", "福田区", "罗湖区"],
+        "广州市": ["天河区", "越秀区", "海珠区"],
+      },
+    };
+
+    // 社区精准搜索数据库（覆盖省/市/区 -> 街道名称 / 小区名 / 里弄号）
     const SH_COMMUNITY_DB = [
-      { id: "cm-ja-1", city: "上海", district: "静安区", streetId: "st-jingan", streetName: "静安寺街道", name: "巨鹿路158弄", type: "里弄" },
-      { id: "cm-ja-2", city: "上海", district: "静安区", streetId: "st-jingan", streetName: "静安寺街道", name: "常德路800弄", type: "里弄" },
-      { id: "cm-ja-3", city: "上海", district: "静安区", streetId: "st-jingan", streetName: "静安寺街道", name: "愚园路749弄（静安名苑）", type: "小区" },
-      { id: "cm-ja-4", city: "上海", district: "静安区", streetId: "st-nanjingxi", streetName: "南京西路街道", name: "威海路511弄", type: "里弄" },
-      { id: "cm-xh-1", city: "上海", district: "徐汇区", streetId: "st-xujiahui", streetName: "徐家汇街道", name: "港汇花园小区", type: "小区" },
-      { id: "cm-xh-2", city: "上海", district: "徐汇区", streetId: "st-xujiahui", streetName: "徐家汇街道", name: "肇嘉浜路889弄", type: "里弄" },
-      { id: "cm-xh-3", city: "上海", district: "徐汇区", streetId: "st-tianping", streetName: "天平路街道", name: "建国西路506弄", type: "里弄" },
-      { id: "cm-pd-1", city: "上海", district: "浦东新区", streetId: "st-lujiazui", streetName: "陆家嘴街道", name: "仁恒滨江园", type: "小区" },
-      { id: "cm-pd-2", city: "上海", district: "浦东新区", streetId: "st-lujiazui", streetName: "陆家嘴街道", name: "世茂滨江花园", type: "小区" },
-      { id: "cm-hp-1", city: "上海", district: "黄浦区", streetId: "st-huaihai", streetName: "淮海中路街道", name: "淡水路214弄", type: "里弄" },
-      { id: "cm-cn-1", city: "上海", district: "长宁区", streetId: "st-xinhua", streetName: "新华路街道", name: "新华路329弄（外国弄堂）", type: "里弄" },
-      { id: "cm-yp-1", city: "上海", district: "杨浦区", streetId: "st-wujiaochang", streetName: "五角场街道", name: "创智坊小区", type: "小区" },
+      { id: "cm-ja-1", province: "上海市", city: "上海市", district: "静安区", streetId: "st-jingan", streetName: "静安寺街道", name: "巨鹿路158弄", type: "里弄" },
+      { id: "cm-ja-2", province: "上海市", city: "上海市", district: "静安区", streetId: "st-jingan", streetName: "静安寺街道", name: "常德路800弄", type: "里弄" },
+      { id: "cm-ja-3", province: "上海市", city: "上海市", district: "静安区", streetId: "st-jingan", streetName: "静安寺街道", name: "愚园路749弄（静安名苑）", type: "小区" },
+      { id: "cm-ja-4", province: "上海市", city: "上海市", district: "静安区", streetId: "st-nanjingxi", streetName: "南京西路街道", name: "威海路511弄", type: "里弄" },
+      { id: "cm-xh-1", province: "上海市", city: "上海市", district: "徐汇区", streetId: "st-xujiahui", streetName: "徐家汇街道", name: "港汇花园小区", type: "小区" },
+      { id: "cm-xh-2", province: "上海市", city: "上海市", district: "徐汇区", streetId: "st-xujiahui", streetName: "徐家汇街道", name: "肇嘉浜路889弄", type: "里弄" },
+      { id: "cm-xh-3", province: "上海市", city: "上海市", district: "徐汇区", streetId: "st-tianping", streetName: "天平路街道", name: "建国西路506弄", type: "里弄" },
+      { id: "cm-pd-1", province: "上海市", city: "上海市", district: "浦东新区", streetId: "st-lujiazui", streetName: "陆家嘴街道", name: "仁恒滨江园", type: "小区" },
+      { id: "cm-pd-2", province: "上海市", city: "上海市", district: "浦东新区", streetId: "st-lujiazui", streetName: "陆家嘴街道", name: "世茂滨江花园", type: "小区" },
+      { id: "cm-hp-1", province: "上海市", city: "上海市", district: "黄浦区", streetId: "st-huaihai", streetName: "淮海中路街道", name: "淡水路214弄", type: "里弄" },
+      { id: "cm-cn-1", province: "上海市", city: "上海市", district: "长宁区", streetId: "st-xinhua", streetName: "新华路街道", name: "新华路329弄（外国弄堂）", type: "里弄" },
+      { id: "cm-yp-1", province: "上海市", city: "上海市", district: "杨浦区", streetId: "st-wujiaochang", streetName: "五角场街道", name: "创智坊小区", type: "小区" },
     ];
 
     const state = {
@@ -378,13 +393,14 @@
       homeFilter: "all",
       homeEmptyMode: false,
       remindersExpanded: false,
-      ecoSubTab: "street", // street | community | hospitals
+      ecoSubTab: "street", // street | hospitals
       boundCommunityName: "巨鹿路158弄",
       scanStep: "qr", // qr | onboard
       scannedCommunity: null,
       draftScanPetGender: "male",
-      searchCity: "上海",
-      searchDistrict: "all",
+      searchProvince: "",
+      searchCity: "",
+      searchDistrict: "",
       searchQuery: "",
       careSubTab: "mall", // mall | science
       ecoStreetFilter: "st-jingan",
@@ -1320,9 +1336,24 @@
       showToast("已完成扫码入群与建档！欢迎「" + name + "」加入社区");
     }
 
-    function setSearchDistrict(dist) {
-      state.searchDistrict = dist;
+    function onSearchProvinceChange(prov) {
+      state.searchProvince = prov;
+      const cities = prov && REGION_TREE[prov] ? Object.keys(REGION_TREE[prov]) : [];
+      state.searchCity = cities.length === 1 ? cities[0] : "";
+      state.searchDistrict = "";
       renderSheet();
+    }
+
+    function onSearchCityChange(city) {
+      state.searchCity = city;
+      state.searchDistrict = "";
+      renderSheet();
+    }
+
+    function onSearchDistrictChange(dist) {
+      state.searchDistrict = dist;
+      const box = document.getElementById("community-search-results");
+      if (box) box.innerHTML = renderCommunitySearchResults();
     }
 
     function updateCommunitySearch(val) {
@@ -1333,16 +1364,28 @@
 
     function renderCommunitySearchResults() {
       const q = (state.searchQuery || "").trim();
+      if (!state.searchProvince || !state.searchCity || !state.searchDistrict) {
+        return `<div class="pt-card p-6 text-center space-y-1.5">
+          <div class="text-xs font-bold" style="color:#221E1B;">请先选择省、城市与区域</div>
+          <p class="text-[11px]" style="color:#8A817A;">选择完成后，在上方输入街道名称、小区名或里弄号查询。</p>
+        </div>`;
+      }
+      if (!q) {
+        return `<div class="pt-card p-6 text-center space-y-1.5">
+          <div class="text-xs font-bold" style="color:#221E1B;">请输入街道、小区或里弄号</div>
+          <p class="text-[11px]" style="color:#8A817A;">系统将在「${state.searchProvince} · ${state.searchCity} · ${state.searchDistrict}」数据库中实时检索匹配社区。</p>
+        </div>`;
+      }
       const list = SH_COMMUNITY_DB.filter((item) => {
-        const distOk = state.searchDistrict === "all" || item.district === state.searchDistrict;
-        if (!distOk) return false;
-        if (!q) return true;
-        return item.streetName.includes(q) || item.name.includes(q) || item.district.includes(q);
+        if (item.province !== state.searchProvince) return false;
+        if (item.city !== state.searchCity) return false;
+        if (item.district !== state.searchDistrict) return false;
+        return item.streetName.includes(q) || item.name.includes(q);
       });
       if (list.length === 0) {
         return `<div class="pt-card p-5 text-center space-y-2">
-          <div class="text-xs font-bold" style="color:#221E1B;">数据库中暂未匹配到「${q}」</div>
-          <p class="text-[11px] leading-relaxed" style="color:#8A817A;">请核对所在区域与街道名称、小区名或里弄号（例如：静安寺、巨鹿路158弄、港汇花园、仁恒滨江园）。</p>
+          <div class="text-xs font-bold" style="color:#221E1B;">数据库中暂未查询到「${q}」</div>
+          <p class="text-[11px] leading-relaxed" style="color:#8A817A;">请核对所选省市区以及输入的街道名称、小区名或里弄号是否准确。</p>
         </div>`;
       }
       return list
@@ -1355,7 +1398,7 @@
               <span class="text-[13px] font-bold" style="color:#221E1B;">${item.name}</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#FDECE2; color:#EA7A3D;">${item.type}</span>
             </div>
-            <div class="text-[11px] mt-0.5" style="color:#8A817A;">${item.city} · ${item.district} · ${item.streetName}</div>
+            <div class="text-[11px] mt-0.5" style="color:#8A817A;">${item.province} · ${item.district} · ${item.streetName}</div>
           </div>
           <button onclick="joinSearchedCommunity('${item.id}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer" style="background:${isJoined ? "#E7F7EC" : "#EA7A3D"}; color:${isJoined ? "#38A85B" : "#FFFFFF"};">
             ${isJoined ? "✓ 已加入" : "点击加入"}
@@ -1641,12 +1684,12 @@
             {
               id: "fallback-2",
               kind: "policy",
-              streetName: "科学养宠",
-              tag: "换季贴士",
-              title: "上海秋冬换季：草地遛狗后如何科学做体内外驱虫？",
-              time: "精选",
+              streetName: primary.name,
+              tag: "政策通知",
+              title: "2026 静安区文明养犬狂犬免疫补贴申领指南",
+              time: "最新",
               unread: false,
-              contentId: "cnt-sci-1",
+              contentId: "cnt-policy-1",
             },
           ].slice(0, 3)
         : [...(lostSummaryRow ? [lostSummaryRow] : []), ...regularNotices].slice(0, 3);
@@ -1787,57 +1830,6 @@
                 .join("")}
             </div>
           </div>
-
-          <!-- 模块 4：科学养宠 · 方案 B 双列小红书式漫画书架网格 -->
-          ${(() => {
-            const sciCats = [
-              ["all", "全部"],
-              ["驱虫护理", "驱虫"],
-              ["疫苗免疫", "疫苗"],
-              ["营养饮食", "营养"],
-              ["行为训练", "行为"],
-            ];
-            const sciArticles = state.contents.filter((c) => c.kind === "science" && (state.scienceCategory === "all" || c.category === state.scienceCategory));
-            return `
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between px-1">
-              <h2 class="text-[14px] font-bold tracking-tight" style="color:#221E1B;">科学养宠</h2>
-              <span class="text-[11px] font-medium" style="color:#8A817A;">共 ${sciArticles.length} 篇漫画</span>
-            </div>
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              ${sciCats
-                .map(([cat, label]) => {
-                  const on = state.scienceCategory === cat;
-                  return `<button onclick="state.scienceCategory='${cat}';renderAll();" class="shrink-0 text-xs px-3 py-1.5 rounded-full font-bold cursor-pointer transition" style="background:${on ? "#EA7A3D" : "#FFFFFF"}; color:${on ? "#FFFFFF" : "#8A817A"}; border:1px solid ${on ? "#EA7A3D" : "rgba(234,122,61,0.12)"};">${label}</button>`;
-                })
-                .join("")}
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              ${sciArticles
-                .map((a) => {
-                  const locked = (state.homeEmptyMode ? 0 : state.tier) === 0 && !a.featured;
-                  return `
-                <div onclick="openContentDetail('${a.id}')" class="pt-card overflow-hidden cursor-pointer hover:opacity-95 transition flex flex-col">
-                  <div class="h-[168px] relative overflow-hidden flex items-center justify-center" style="background:${a.coverBg || "linear-gradient(135deg,#FDECE2 0%,#FDF8F3 100%)"}">
-                    <div class="w-full h-full flex items-center justify-center px-1 pt-3 pb-1 scale-[1.08]">
-                      ${comicCoverSvg(a.heroKind || "deworm")}
-                    </div>
-                    <span class="absolute top-2 left-2 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-xs" style="background:${a.tagBg || "#E7F7EC"}; color:${a.tagCol || "#38A85B"};">${a.shortTag || a.category}</span>
-                    <span class="absolute bottom-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/92 shadow-xs" style="color:${locked ? "#EA7A3D" : "#38A85B"};">${locked ? "试看2格" : "4格"}</span>
-                  </div>
-                  <div class="p-3 flex-1 flex flex-col justify-between gap-1.5 bg-white">
-                    <div class="text-[12.5px] font-extrabold leading-snug line-clamp-2" style="color:#221E1B;">${a.title}</div>
-                    <div class="flex items-center justify-between text-[10px]" style="color:#8A817A;">
-                      <span>${a.readTime || "30秒看完"}</span>
-                      <span class="font-bold" style="color:#EA7A3D;">看漫画 ›</span>
-                    </div>
-                  </div>
-                </div>`;
-                })
-                .join("")}
-            </div>
-          </div>`;
-          })()}
         </div>
       `;
     }
@@ -1981,10 +1973,44 @@
     function renderEco() {
       const subTabs = [
         { key: "street", label: "街道公告", icon: "street" },
-        { key: "community", label: "邻里交流", icon: "chat" },
         { key: "hospitals", label: "附近医院", icon: "hospital" },
       ];
       const activeEcoTab = subTabs.some((t) => t.key === state.ecoSubTab) ? state.ecoSubTab : "street";
+
+      // 新用户空态：屏幕中间仅展示「扫码」和「搜索社区」两个大按钮选项
+      if (state.homeEmptyMode) {
+        return `
+          <div class="min-h-[540px] flex flex-col items-center justify-center px-2">
+            <div class="w-full space-y-4">
+              <div class="text-center space-y-1 mb-2">
+                <div class="text-[18px] font-extrabold tracking-tight" style="color:#221E1B;">加入你的社区</div>
+                <div class="text-xs" style="color:#8A817A;">请选择以下任一方式绑定所在街道或小区</div>
+              </div>
+
+              <button onclick="state.scanStep='qr';openSheet('community-scan');" class="w-full rounded-[26px] p-5 flex items-center justify-between gap-4 text-left cursor-pointer transition hover:opacity-95" style="background:linear-gradient(135deg,#F28A4E 0%,#EA7A3D 100%); box-shadow:0 12px 26px rgba(234,122,61,0.28); color:#FFFFFF;">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="w-14 h-14 rounded-[20px] flex items-center justify-center shrink-0 text-3xl" style="background:rgba(255,255,255,0.2);">📷</span>
+                  <div class="min-w-0">
+                    <div class="text-[17px] font-extrabold tracking-tight">扫码加入</div>
+                    <div class="text-xs mt-1 opacity-90">微信扫社区二维码，自动绑定并建档</div>
+                  </div>
+                </div>
+                <span class="text-xl font-bold opacity-90 shrink-0">›</span>
+              </button>
+
+              <button onclick="openSheet('community-search')" class="w-full pt-card rounded-[26px] p-5 flex items-center justify-between gap-4 text-left cursor-pointer transition hover:opacity-95" style="border:1.5px solid rgba(234,122,61,0.22);">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="w-14 h-14 rounded-[20px] flex items-center justify-center shrink-0 text-3xl" style="background:#E8F4FE;">🔍</span>
+                  <div class="min-w-0">
+                    <div class="text-[17px] font-extrabold tracking-tight" style="color:#221E1B;">搜索社区</div>
+                    <div class="text-xs mt-1" style="color:#8A817A;">选择省市区，输入街道、小区或里弄号</div>
+                  </div>
+                </div>
+                <span class="text-xl font-bold shrink-0" style="color:#EA7A3D;">›</span>
+              </button>
+            </div>
+          </div>`;
+      }
 
       const communityEntryBar = `
         <div class="grid grid-cols-2 gap-2">
@@ -1999,87 +2025,10 @@
             <span class="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 text-base" style="background:#E8F4FE; color:#3B93E8;">🔍</span>
             <div class="min-w-0">
               <div class="text-xs font-extrabold" style="color:#221E1B;">搜索社区</div>
-              <div class="text-[10px] truncate" style="color:#8A817A;">街道 / 小区 / 里弄号</div>
+              <div class="text-[10px] truncate" style="color:#8A817A;">省市区 / 街道小区</div>
             </div>
           </button>
         </div>`;
-
-      // 新用户空态：尚未扫码或搜索绑定社区
-      if (state.homeEmptyMode) {
-        const sampleNotices = state.contents.filter((c) => c.kind === "policy" || c.kind === "activity").slice(0, 2);
-        const emptyBody =
-          activeEcoTab === "hospitals"
-            ? renderHospitalListHtml()
-            : activeEcoTab === "community"
-            ? `<div class="pt-card p-6 text-center space-y-3" style="background:linear-gradient(180deg,#FFFFFF 0%,#FDF8F3 100%);">
-                <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center" style="background:#FDECE2; color:#EA7A3D;">${uiIcon("chat", "w-6 h-6")}</div>
-                <div class="text-[15px] font-bold" style="color:#221E1B;">尚未加入上海街道邻里圈</div>
-                <p class="text-xs leading-relaxed" style="color:#8A817A;">点击上方「扫码加入」或「搜索社区」绑定所在街道/小区，再完成 <span class="font-bold" style="color:#38A85B;">鼻纹认证（绿 V）</span> 或 <span class="font-bold" style="color:#007AFF;">双认证（蓝 V）</span> 即可参与互动。</p>
-                <div class="flex items-center justify-center gap-2 pt-1">
-                  <button onclick="state.scanStep='qr';openSheet('community-scan');" class="px-4 py-2 rounded-full text-xs font-bold pt-btn-primary cursor-pointer">📷 扫码绑定</button>
-                  <button onclick="openSheet('community-search')" class="px-4 py-2 rounded-full text-xs font-bold cursor-pointer" style="background:#E8F4FE; color:#3B93E8;">🔍 搜索社区</button>
-                </div>
-              </div>`
-            : `<div class="space-y-3">
-                <div class="rounded-[22px] p-4 space-y-2.5" style="background:linear-gradient(135deg,#FAE6D8 0%,#FDF2EA 100%); border:1px solid rgba(234,122,61,0.16);">
-                  <div class="flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center shrink-0" style="color:#EA7A3D;">${uiIcon("pin", "w-4 h-4")}</span>
-                    <div class="text-[14px] font-extrabold" style="color:#221E1B;">扫码或搜索加入你的上海社区</div>
-                  </div>
-                  <p class="text-xs leading-relaxed" style="color:#7A726B;">首次微信扫社区码将自动绑定该社区并引导填写宠物名称、性别与品种；也可按城市区域搜索街道、小区或里弄号加入。</p>
-                  <div class="flex items-center gap-2">
-                    <button onclick="state.scanStep='qr';openSheet('community-scan');" class="px-4 py-2 rounded-full text-xs font-bold pt-btn-primary cursor-pointer">📷 微信扫一扫</button>
-                    <button onclick="openSheet('community-search')" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white cursor-pointer" style="color:#221E1B;">🔍 搜索小区/里弄</button>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex items-center justify-between px-1 mb-2">
-                    <span class="text-xs font-bold" style="color:#8A817A;">热门街道内容预览</span>
-                    <button onclick="openSheet('community-search')" class="text-xs font-bold cursor-pointer" style="color:#EA7A3D;">搜索社区 ›</button>
-                  </div>
-                  <div class="space-y-2.5">
-                    ${sampleNotices
-                      .map(
-                        (c) => `
-                      <div onclick="openContentDetail('${c.id}')" class="pt-card p-3.5 space-y-1.5 cursor-pointer opacity-95">
-                        <div class="flex items-center justify-between gap-2">
-                          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background:${c.kind === "activity" ? "#E7F7EC" : "#E8F4FE"}; color:${c.kind === "activity" ? "#38A85B" : "#3B93E8"};">${getStreet(c.streetId).name} · ${c.kind === "activity" ? "活动示例" : "政策示例"}</span>
-                          <span class="text-[11px]" style="color:#8A817A;">预览</span>
-                        </div>
-                        <div class="text-[13px] font-bold leading-snug" style="color:#221E1B;">${c.title}</div>
-                        <p class="text-xs line-clamp-2" style="color:#8A817A;">${c.summary}</p>
-                      </div>`
-                      )
-                      .join("")}
-                  </div>
-                </div>
-              </div>`;
-
-        return `
-          <div class="space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <button onclick="openSheet('community-search')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-white cursor-pointer" style="border:1px solid rgba(234,122,61,0.16); color:#221E1B;">
-                <span style="color:#EA7A3D;">${uiIcon("pin", "w-3.5 h-3.5")}</span>
-                <span>未绑定社区</span>
-                <span style="color:#8A817A;">▾</span>
-              </button>
-              <button onclick="openSheet('bind-upgrade')" class="w-8 h-8 rounded-full bg-white flex items-center justify-center cursor-pointer" style="border:1px solid rgba(234,122,61,0.12);">${vBadgeHtml(0, "md")}</button>
-            </div>
-            ${communityEntryBar}
-            <div class="grid grid-cols-3 ios-seg">
-              ${subTabs
-                .map((t) => {
-                  const on = activeEcoTab === t.key;
-                  return `<button onclick="state.ecoSubTab='${t.key}';renderAll();" class="py-1.5 text-xs ios-seg-btn cursor-pointer inline-flex items-center justify-center gap-1 ${on ? "ios-seg-btn-active" : ""}" style="${on ? "" : "color:#8A817A;font-weight:500;"}">
-                    <span>${t.label}</span>
-                  </button>`;
-                })
-                .join("")}
-            </div>
-            ${emptyBody}
-          </div>`;
-      }
 
       const userStreets = [state.primaryStreetId, ...state.followedStreetIds].map(getStreet);
       if (!userStreets.some((s) => s.id === state.ecoStreetFilter)) {
@@ -2089,7 +2038,7 @@
       let bodyHtml = "";
       if (activeEcoTab === "hospitals") {
         bodyHtml = renderHospitalListHtml();
-      } else if (activeEcoTab === "street") {
+      } else {
         const list = state.contents.filter((c) => (c.kind === "policy" || c.kind === "activity") && c.streetId === state.ecoStreetFilter);
         bodyHtml = `
           <div class="space-y-3">
@@ -2125,68 +2074,6 @@
                     .join("")
             }
           </div>`;
-      } else if (state.ecoSubTab === "community") {
-        const allPosts = state.posts.filter((p) => p.streetId === state.ecoStreetFilter);
-        if (state.tier === 0) {
-          bodyHtml = `
-            <div class="pt-card p-6 text-center space-y-3" style="background:linear-gradient(180deg,#ffffff 0%,#FFF1E8 100%);">
-              <div class="flex items-center justify-center gap-2">
-                ${vBadgeHtml(0, "md")}
-                <span class="text-xs font-bold" style="color:#8E8E93;">→</span>
-                ${vBadgeHtml(1, "md")}
-                <span class="text-xs font-bold" style="color:#8E8E93;">/</span>
-                ${vBadgeHtml(2, "md")}
-              </div>
-              <div class="text-[15px] font-bold">当前为灰 V，暂不可查看邻里交流内容</div>
-              <p class="text-xs leading-relaxed" style="color:#8E8E93;">为保护本街道宠友真实邻里环境，请先完成 <span class="font-bold" style="color:#1E8E3E;">鼻纹认证（绿 V）</span> 解锁浏览与点赞，或 <span class="font-bold" style="color:#007AFF;">绑定鼻纹 + 添加芯片（蓝 V）</span> 解锁发帖、评论与发信息。</p>
-              <button onclick="openSheet('bind-upgrade')" class="px-5 py-2.5 rounded-full text-xs font-bold pt-btn-primary cursor-pointer">去绑定鼻纹 / 添加芯片</button>
-            </div>`;
-        } else {
-          bodyHtml = `
-            <div class="space-y-3 relative">
-              <div class="flex items-center justify-between">
-                <span class="text-xs" style="color:#8E8E93;">${getStreet(state.ecoStreetFilter).name}宠友圈 · ${allPosts.length} 条动态</span>
-                <button onclick="handleNewPostTap()" class="px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${state.tier >= 2 ? "pt-btn-primary" : ""}" style="${state.tier < 2 ? "background:#E8F2FF;color:#007AFF;" : ""}">
-                  ${state.tier >= 2 ? "+ 发帖 / 晒出行" : "🔒 仅蓝 V 可发帖"}
-                </button>
-              </div>
-              ${allPosts
-                .map(
-                  (p) => `
-                <div class="pt-card p-4 space-y-2.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background:#FFF1E8;">🐾</div>
-                      <div>
-                        <div class="text-xs font-bold flex items-center gap-1.5">
-                          <span>${p.author}</span>
-                          ${vBadgeHtml(p.tier, "sm")}
-                        </div>
-                        <div class="text-xs" style="color:#8E8E93;">${p.petLabel} · ${p.time}</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div onclick="openPostDetail('${p.id}')" class="text-[13px] leading-relaxed cursor-pointer">${p.text}</div>
-                  ${
-                    p.walkTag
-                      ? `<div class="rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-2" style="background:#F4F4F7; border:1px solid rgba(60,60,67,0.12); color:#FC742C;">
-                          <span>🗺️</span><span>${p.walkTag}</span>
-                        </div>`
-                      : ""
-                  }
-                  <div class="pt-2 pt-dashed-top flex items-center justify-between text-xs" style="color:#8E8E93;">
-                    <button onclick="toggleLike('${p.id}')" class="flex items-center gap-1 font-semibold cursor-pointer" style="color:${p.liked ? "#FC742C" : "#8E8E93"};">
-                      <span>${p.liked ? "❤️" : "🤍"}</span><span>${p.likes} 赞</span>
-                    </button>
-                    <button onclick="openPostDetail('${p.id}')" class="flex items-center gap-1 font-semibold cursor-pointer">
-                      <span>💬</span><span>${p.comments.length} 评论</span>
-                    </button>
-                  </div>
-                </div>`
-                )
-                .join("")}
-            </div>`;
-        }
       }
 
       const activeLostAlerts = state.streetLostAlerts.filter((a) => a.active && a.streetId === state.ecoStreetFilter);
@@ -2288,8 +2175,8 @@
               : ""
           }
 
-          <!-- iOS 原生三段控件（街道公告 | 邻里交流 | 附近医院） -->
-          <div class="grid grid-cols-3 ios-seg">
+          <!-- iOS 原生两段控件（街道公告 | 附近医院） -->
+          <div class="grid grid-cols-2 ios-seg">
             ${subTabs
               .map((t) => {
                 const on = activeEcoTab === t.key;
@@ -4493,30 +4380,53 @@
             </div>`;
         }
       } else if (type === "community-search") {
-        const districts = ["all", "静安区", "徐汇区", "长宁区", "黄浦区", "浦东新区", "杨浦区"];
+        const provinces = Object.keys(REGION_TREE);
+        const cities = state.searchProvince && REGION_TREE[state.searchProvince] ? Object.keys(REGION_TREE[state.searchProvince]) : [];
+        const districts =
+          state.searchProvince && state.searchCity && REGION_TREE[state.searchProvince] && REGION_TREE[state.searchProvince][state.searchCity]
+            ? REGION_TREE[state.searchProvince][state.searchCity]
+            : [];
         box.innerHTML = `
           <div class="p-4 border-b flex items-center gap-2" style="border-color:rgba(234,122,61,0.12); background:#FDF8F3;">
             <button onclick="closeSheet()" class="text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer bg-white" style="border:1px solid rgba(234,122,61,0.16); color:#221E1B;">‹ 返回</button>
             <div>
               <div class="font-bold text-[15px]" style="color:#221E1B;">🔍 搜索加入社区</div>
-              <div class="text-[11px]" style="color:#8A817A;">按城市区域填写街道名称、小区名或里弄号</div>
+              <div class="text-[11px]" style="color:#8A817A;">依次选择省、城市、区域，再输入街道/小区/里弄号</div>
             </div>
           </div>
           <div class="p-4 overflow-y-auto pt-scroll space-y-3 text-xs" style="background:#FDF8F3;">
-            <div class="pt-card p-3.5 space-y-2.5">
-              <div class="flex items-center gap-2">
-                <span class="shrink-0 px-2.5 py-1.5 rounded-xl font-bold text-xs" style="background:#FDECE2; color:#EA7A3D;">📍 ${state.searchCity}</span>
-                <input id="community-search-input" type="text" value="${state.searchQuery || ""}" oninput="updateCommunitySearch(this.value)" placeholder="输入街道名、小区名或里弄号（如：巨鹿路158弄）" class="flex-1 min-w-0 px-3 py-2 rounded-xl border bg-white text-xs outline-none" style="border-color:rgba(234,122,61,0.22); color:#221E1B;" />
+            <div class="pt-card p-3.5 space-y-3">
+              <div class="grid grid-cols-3 gap-2">
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold" style="color:#7A726B;">省份</label>
+                  <select id="cs-prov-select" onchange="onSearchProvinceChange(this.value)" class="w-full px-2 py-2 rounded-xl border bg-white text-xs outline-none cursor-pointer" style="border-color:rgba(234,122,61,0.22); color:#221E1B;">
+                    <option value="">请选择省</option>
+                    ${provinces.map((p) => `<option value="${p}" ${state.searchProvince === p ? "selected" : ""}>${p}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold" style="color:#7A726B;">城市</label>
+                  <select id="cs-city-select" onchange="onSearchCityChange(this.value)" ${cities.length === 0 ? "disabled" : ""} class="w-full px-2 py-2 rounded-xl border bg-white text-xs outline-none cursor-pointer disabled:opacity-50" style="border-color:rgba(234,122,61,0.22); color:#221E1B;">
+                    <option value="">请选择市</option>
+                    ${cities.map((c) => `<option value="${c}" ${state.searchCity === c ? "selected" : ""}>${c}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label class="block text-[11px] font-bold" style="color:#7A726B;">区域</label>
+                  <select id="cs-dist-select" onchange="onSearchDistrictChange(this.value)" ${districts.length === 0 ? "disabled" : ""} class="w-full px-2 py-2 rounded-xl border bg-white text-xs outline-none cursor-pointer disabled:opacity-50" style="border-color:rgba(234,122,61,0.22); color:#221E1B;">
+                    <option value="">请选择区</option>
+                    ${districts.map((d) => `<option value="${d}" ${state.searchDistrict === d ? "selected" : ""}>${d}</option>`).join("")}
+                  </select>
+                </div>
               </div>
-              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                ${districts
-                  .map((d) => {
-                    const on = state.searchDistrict === d;
-                    return `<button onclick="setSearchDistrict('${d}')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer" style="background:${on ? "#EA7A3D" : "#F5EFEA"}; color:${on ? "#FFFFFF" : "#7A726B"};">${d === "all" ? "全部区域" : d}</button>`;
-                  })
-                  .join("")}
+
+              <div class="space-y-1">
+                <label for="community-search-input" class="block text-[11px] font-bold" style="color:#7A726B;">街道名称 / 小区名 / 里弄号</label>
+                <div class="flex items-center gap-2">
+                  <input id="community-search-input" type="text" value="${state.searchQuery || ""}" oninput="updateCommunitySearch(this.value)" placeholder="请输入街道名称、小区名或里弄号" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border bg-white text-xs outline-none" style="border-color:rgba(234,122,61,0.22); color:#221E1B;" />
+                  <button onclick="updateCommunitySearch(document.getElementById('community-search-input').value)" class="shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-bold pt-btn-primary cursor-pointer">查询</button>
+                </div>
               </div>
-              <div class="text-[11px]" style="color:#8A817A;">提示：若数据库中已收录该街道 / 小区 / 里弄号，可直接点击「点击加入」。</div>
             </div>
 
             <div id="community-search-results" class="space-y-2">
@@ -5140,33 +5050,32 @@
     // ───────── 右侧设计说明动态同步（3-Tab 一期精简版） ─────────
     const NOTES = {
       eco: {
-        badge: "Tab 1 · 社区（扫码/搜索入群 + 公告/交流/附近医院）",
-        title: "扫码自动绑定社区 + 搜索小区里弄 + 附近医院分级评价",
-        summary: "一期首屏默认落脚「社区」，顶部提供「📷 扫码加入」与「🔍 搜索社区」双入口；内容区聚合「街道公告」「邻里交流」与「附近医院」，并严格执行灰/绿/蓝 V 分级权限。",
+        badge: "Tab 1 · 社区（扫码/搜索入群 + 街道公告 + 附近医院）",
+        title: "极简空态双入口 + 省市区级联搜索 + 附近医院分级评价",
+        summary: "新用户空态时屏幕居中仅展示「扫码加入」与「搜索社区」两大入口；加入后聚焦「街道公告」与「附近医院」（已去掉邻里交流），并严格执行灰/绿/蓝 V 分级评价权限。",
         rules: [
           "📷 扫码加入：微信扫社区码自动绑定该社区；首次扫码直接引导填写宠物名称、性别（公/母）、品种 3 项基本信息即可入群。",
-          "🔍 搜索社区：按城市区域填写街道名称、小区名或里弄号，实时检索数据库，命中后一键「点击加入」。",
+          "🔍 搜索社区：省 / 城市 / 区域全部采用下拉框级联选择，街道、小区或里弄号由客户自行输入（不给预设地址），命中数据库后一键「点击加入」。",
           "🏥 附近医院评价权限：灰 V 仅查看；绿 V 与蓝 V 可点赞 👍 / 点踩 👎；仅蓝 V 可发表评论，绿 V 和灰 V 仅查看评论。",
         ],
         apis: [
           "wx.scanCode + POST /community/bind-by-qr（扫码自动绑定社区与首宠极简建档）",
-          "GET /community/search?city=上海&district=&q=（街道/小区/里弄号检索与加入）",
+          "GET /community/search?province=&city=&district=&q=（省市区级联检索与加入）",
           "GET /hospitals/nearby & POST /hospitals/:id/vote & POST /hospitals/:id/comments",
         ],
       },
       home: {
-        badge: "Tab 2 · 提醒（当前提醒 + 日历 + 最新通知 + 科学养宠）",
-        title: "聚焦当前养宠提醒与最新通知，零商城干扰",
-        summary: "一期将「提醒」独立为居中主 Tab，上方清晰展示当前待办提醒、已完成计数、提醒日历与新增入口，紧接保留「最新通知」（含紧急寻宠广播、政策与活动通知）及底部漫画版「科学养宠」。",
+        badge: "Tab 2（C位突出）· 提醒（当前提醒 + 日历 + 最新通知）",
+        title: "底部居中放大突出，聚焦当前提醒与最新通知",
+        summary: "底部菜单栏中间的「提醒」采用放大凸起主按钮设计；页面已去掉科学养宠，专注承载「当前提醒」（含待办计数、日历与新增）与「最新通知」。",
         rules: [
           "「当前提醒」支持一键打卡完成、展开后续待办、打开月视图日历与自定义新增提醒。",
-          "「最新通知」保留在同一页面，及时承接街道公告、活动提醒与本街道紧急寻宠广播。",
-          "「好物」与「足迹」已完整剥离保存于独立 5-Tab 版本中，本期提醒页保持纯粹工具与通知体验。",
+          "「最新通知」保留在同一页面，及时承接街道政策、活动提醒与本街道紧急寻宠广播。",
+          "「好物」「足迹」与「科学养宠」均完整保留在原 5-Tab 版本中备用，本期提醒页保持纯粹聚焦。",
         ],
         apis: [
           "GET /owner/reminders?upcoming=true & POST /owner/reminders",
           "GET /owner/notifications?limit=3 & wx.requestSubscribeMessage",
-          "GET /community/contents?kind=science（4格漫画版科学养宠）",
         ],
       },
       me: {
@@ -5241,12 +5150,26 @@
       document.getElementById("phone-screen").innerHTML = html;
 
       const tabLabels = { eco: "社区", home: "提醒", me: "档案" };
+      const pendingRemCount = state.homeEmptyMode ? 0 : state.reminders.filter((r) => !r.done).length;
       ["eco", "home", "me"].forEach((t) => {
         const btn = document.getElementById("tab-btn-" + t);
         if (btn) {
           const active = state.activeTab === t;
-          btn.style.color = active ? "#EA7A3D" : "#8A817A";
-          btn.innerHTML = `${tabIconSvg(t, active)}<span class="text-[10.5px] ${active ? "font-bold" : "font-medium"}">${tabLabels[t]}</span>`;
+          if (t === "home") {
+            btn.style.color = active ? "#EA7A3D" : "#5B544F";
+            const bellSvg = active
+              ? `<svg class="w-6 h-6" viewBox="0 0 24 24"><path d="M18 8.5A6 6 0 0 0 6 8.5c0 5.8-2.5 7.7-2.5 7.7h17S18 14.3 18 8.5z" fill="#FFFFFF"/><path d="M13.8 19.5a2 2 0 0 1-3.6 0" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+              : `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#EA7A3D" stroke-width="2" stroke-linejoin="round"><path d="M18 8.5A6 6 0 0 0 6 8.5c0 5.8-2.5 7.7-2.5 7.7h17S18 14.3 18 8.5z" fill="#EA7A3D" fill-opacity="0.16"/><path d="M13.8 19.5a2 2 0 0 1-3.6 0" stroke-linecap="round"/></svg>`;
+            btn.innerHTML = `
+              <span class="relative -mt-6 w-[54px] h-[54px] rounded-full flex items-center justify-center transition-transform ${active ? "scale-105" : ""}" style="background:${active ? "linear-gradient(135deg,#F28A4E 0%,#EA7A3D 100%)" : "#FDECE2"}; border:4px solid #FFFFFF; box-shadow:${active ? "0 8px 20px rgba(234,122,61,0.38)" : "0 6px 16px rgba(234,122,61,0.18)"};">
+                ${bellSvg}
+                ${pendingRemCount > 0 ? `<span class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold text-white flex items-center justify-center border-2 border-white" style="background:#E2555A;">${pendingRemCount}</span>` : ""}
+              </span>
+              <span class="text-[11px] -mt-0.5 ${active ? "font-extrabold" : "font-bold"}">${tabLabels[t]}</span>`;
+          } else {
+            btn.style.color = active ? "#EA7A3D" : "#8A817A";
+            btn.innerHTML = `${tabIconSvg(t, active)}<span class="text-[10.5px] ${active ? "font-bold" : "font-medium"}">${tabLabels[t]}</span>`;
+          }
         }
       });
 
