@@ -100,6 +100,15 @@
       border-radius: 14px;
       box-shadow: 2px 2px 0 rgba(34, 30, 27, 0.12);
     }
+    @keyframes lostSlideInOut {
+      0% { transform: translateX(112%); opacity: 0; }
+      10% { transform: translateX(0); opacity: 1; }
+      84% { transform: translateX(0); opacity: 1; }
+      100% { transform: translateX(-115%); opacity: 0; }
+    }
+    .lost-slide-banner {
+      animation: lostSlideInOut 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
@@ -200,6 +209,9 @@
           <button onclick="switchTab('home')" id="tab-btn-home" class="flex flex-col items-center justify-center gap-0.5 flex-1 py-1 cursor-pointer transition relative"></button>
           <button onclick="switchTab('me')" id="tab-btn-me" class="flex flex-col items-center justify-center gap-0.5 flex-1 py-1 cursor-pointer transition"></button>
         </nav>
+
+        <!-- 社区紧急寻宠：右滑入 → 停留 → 左滑出浮层条 -->
+        <div id="phone-lost-toast" class="hidden absolute top-[62px] left-3 right-3 z-20 pointer-events-none overflow-hidden"></div>
 
         <!-- 手机内部半屏 / 全屏 Sheet 层 -->
         <div id="phone-sheet-backdrop" class="hidden absolute inset-0 z-20 flex flex-col justify-end" style="background:rgba(34,30,27,0.42);">
@@ -1424,11 +1436,58 @@
       showToast("已成功加入「" + item.district + " · " + item.streetName + " · " + item.name + "」");
     }
 
+    function triggerEcoLostSlide() {
+      const box = document.getElementById("phone-lost-toast");
+      if (!box) return;
+      clearTimeout(window.__lostSlideTimer);
+      if (state.activeTab !== "eco" || state.homeEmptyMode) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      const list = state.streetLostAlerts.filter((a) => a.active && a.streetId === state.ecoStreetFilter);
+      if (list.length === 0) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+      const top = list[0];
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div onclick="hideEcoLostSlide();openSheet('${list.length > 1 ? "lost-list" : "lost-detail"}',${list.length > 1 ? "{}" : `{id:'${top.id}'}`});" class="lost-slide-banner pointer-events-auto rounded-[20px] p-3.5 shadow-xl cursor-pointer space-y-2" style="background:#FFF1F0; border:1.5px solid rgba(226,85,90,0.32);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full text-white" style="background:#E2555A;">🚨 紧急寻宠${list.length > 1 ? ` · ${list.length}` : ""}</span>
+            <span class="text-[11px] font-bold" style="color:#E2555A;">点击查看详情 ›</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shrink-0 bg-white">${speciesEmoji(top.species)}</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[13px] font-extrabold truncate" style="color:#221E1B;">${top.petName} <span class="text-xs font-normal" style="color:#7A726B;">${top.breed}</span></div>
+              <div class="text-[11.5px] font-semibold truncate" style="color:#D70015;">${top.place} · ${top.reportedAt}</div>
+            </div>
+          </div>
+        </div>`;
+      window.__lostSlideTimer = setTimeout(() => {
+        hideEcoLostSlide();
+      }, 5500);
+    }
+
+    function hideEcoLostSlide() {
+      const box = document.getElementById("phone-lost-toast");
+      clearTimeout(window.__lostSlideTimer);
+      if (box) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+      }
+    }
+
     function switchTab(tab) {
       state.activeTab = tab;
       closeSheet();
       document.getElementById("phone-scroll").scrollTop = 0;
       renderAll();
+      if (tab === "eco") triggerEcoLostSlide();
+      else hideEcoLostSlide();
     }
 
     function jumpScenario(key) {
@@ -2205,12 +2264,19 @@
           <!-- 街道下拉切换器 + 当前 V 标识 -->
           <div class="relative">
             <div class="flex items-center justify-between gap-2">
-              <button onclick="state.ecoStreetMenuOpen=!state.ecoStreetMenuOpen;renderAll();" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-white cursor-pointer max-w-[240px]" style="box-shadow:0 4px 12px rgba(0,0,0,0.05); color:#221E1B;">
+              <button onclick="state.ecoStreetMenuOpen=!state.ecoStreetMenuOpen;renderAll();" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-white cursor-pointer max-w-[215px]" style="box-shadow:0 4px 12px rgba(0,0,0,0.05); color:#221E1B;">
                 <span style="color:#EA7A3D;">${uiIcon("pin", "w-3.5 h-3.5")}</span>
                 <span class="truncate">${currentStreet.id === state.primaryStreetId ? "★ " : ""}${currentStreet.name}${currentStreet.id === state.primaryStreetId && state.boundCommunityName ? " · " + state.boundCommunityName : ""}</span>
                 <span style="color:#8A817A;">${state.ecoStreetMenuOpen ? "▴" : "▾"}</span>
               </button>
-              <button onclick="state.ecoStreetMenuOpen=false;openSheet('street-select');" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white cursor-pointer" style="box-shadow:0 4px 12px rgba(0,0,0,0.04); color:#8A817A;">管理街道</button>
+              ${
+                activeLostAlerts.length > 0
+                  ? `<button onclick="hideEcoLostSlide();openSheet('${activeLostAlerts.length > 1 ? "lost-list" : "lost-detail"}',${activeLostAlerts.length > 1 ? "{}" : `{id:'${topLost.id}'}`});" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer" style="background:#FDECEB; color:#E2555A; border:1px solid rgba(226,85,90,0.22); box-shadow:0 4px 12px rgba(226,85,90,0.12);">
+                      <span class="w-1.5 h-1.5 rounded-full walk-pulse" style="background:#E2555A;"></span>
+                      <span>紧急寻宠${activeLostAlerts.length > 1 ? ` (${activeLostAlerts.length})` : ""}</span>
+                    </button>`
+                  : `<button onclick="state.ecoStreetMenuOpen=false;openSheet('lost-center');" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-white cursor-pointer" style="color:#8A817A; box-shadow:0 4px 12px rgba(0,0,0,0.04);">紧急寻宠</button>`
+              }
             </div>
             ${
               state.ecoStreetMenuOpen
@@ -2220,7 +2286,7 @@
                         .map((st) => {
                           const isPri = st.id === state.primaryStreetId;
                           const on = st.id === state.ecoStreetFilter;
-                          return `<button onclick="state.ecoStreetFilter='${st.id}';state.ecoLostIndex=0;state.ecoStreetMenuOpen=false;renderAll();" class="w-full px-3 py-2 rounded-xl flex items-center justify-between text-xs cursor-pointer text-left" style="background:${on ? "#F4F4F7" : "transparent"}; color:#1C1C1E;">
+                          return `<button onclick="state.ecoStreetFilter='${st.id}';state.ecoLostIndex=0;state.ecoStreetMenuOpen=false;renderAll();triggerEcoLostSlide();" class="w-full px-3 py-2 rounded-xl flex items-center justify-between text-xs cursor-pointer text-left" style="background:${on ? "#F4F4F7" : "transparent"}; color:#1C1C1E;">
                             <div class="flex items-center gap-1.5 min-w-0">
                               <span class="font-semibold truncate">${st.name}</span>
                               ${isPri ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0" style="background:#FFF1E8; color:#FC742C;">主街道</span>` : ""}
@@ -2241,54 +2307,6 @@
 
           <!-- 社区双入口：扫码加入 + 搜索社区 -->
           ${communityEntryBar}
-
-          <!-- 社区 C 位紧凑寻宠条 -->
-          ${
-            topLost
-              ? `<div class="rounded-[20px] p-3.5 space-y-2" style="background:#FFF1F0; border:1px solid rgba(255,59,48,0.18);">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white" style="background:#FF3B30;">紧急寻宠${activeLostAlerts.length > 1 ? ` · ${activeLostAlerts.length}` : ""}</span>
-                    <div class="flex items-center gap-1.5">
-                      ${
-                        activeLostAlerts.length > 1
-                          ? `<div class="inline-flex items-center gap-1 bg-white rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums" style="color:#D70015;">
-                              <button onclick="stepEcoLost(-1)" class="px-1 cursor-pointer">‹</button>
-                              <span>${state.ecoLostIndex + 1}/${activeLostAlerts.length}</span>
-                              <button onclick="stepEcoLost(1)" class="px-1 cursor-pointer">›</button>
-                            </div>
-                            <button onclick="openSheet('lost-list')" class="text-xs font-semibold cursor-pointer" style="color:#FF3B30;">全部 ›</button>`
-                          : `<span class="text-[11px] font-medium" style="color:#D70015;">已订阅触达 ${topLost.broadcastCount} 人</span>`
-                      }
-                    </div>
-                  </div>
-                  <div onclick="openSheet('lost-detail',{id:'${topLost.id}'})" class="flex items-center justify-between gap-2.5 cursor-pointer">
-                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                      <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shrink-0 bg-white">${speciesEmoji(topLost.species)}</div>
-                      <div class="min-w-0 flex-1">
-                        <div class="text-[13px] font-bold truncate flex items-center gap-1.5" style="color:#1C1C1E;">
-                          <span>${topLost.petName}</span>
-                          <span class="text-xs font-normal" style="color:#8E8E93;">${topLost.breed}</span>
-                          ${topLost.photos && topLost.photos.length ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-white" style="color:#FC742C;">${topLost.photos.length}图</span>` : ""}
-                        </div>
-                        <div class="text-xs truncate font-medium" style="color:#D70015;">${topLost.place} · ${topLost.reportedAt}</div>
-                      </div>
-                    </div>
-                    <span class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background:#FF3B30;">查看 ›</span>
-                  </div>
-                  ${
-                    activeLostAlerts.length > 1
-                      ? `<div class="flex items-center justify-center gap-1.5">
-                          ${activeLostAlerts
-                            .map(
-                              (_, i) => `<button onclick="state.ecoLostIndex=${i};renderAll();" class="h-1.5 rounded-full transition-all cursor-pointer" style="width:${i === state.ecoLostIndex ? "16px" : "6px"}; background:${i === state.ecoLostIndex ? "#FF3B30" : "rgba(255,59,48,0.28)"};"></button>`
-                            )
-                            .join("")}
-                        </div>`
-                      : ""
-                  }
-                </div>`
-              : ""
-          }
 
           <!-- iOS 原生两段控件（街道公告 | 附近医院） -->
           <div class="grid grid-cols-2 ios-seg">
